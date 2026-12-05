@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #ec2422;
+  --color-brand-dark: #c41412;
+  --color-ink: #1d1d1f;
+  --color-ink-soft: #4a4a4f;
+  --color-muted: #8a8a90;
+  --color-line: #e8e8eb;
+  --color-surface: #f6f6f7;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-in: slide-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-brand {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-black;
+}
+@utility btn-outline {
+  @apply btn border border-line bg-white text-ink hover:border-ink;
+}
+@utility section-title {
+  @apply font-display text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl;
+}
+
+/* Admin form controls */
+@utility field-label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-soft;
+}
+@utility field-input {
+  @apply block w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink shadow-xs placeholder:text-muted focus:border-ink focus:outline-none;
+}
+@utility field-hint {
+  @apply mt-1 text-xs text-muted;
+}
+@utility card {
+  @apply rounded-lg border border-line bg-white;
+}

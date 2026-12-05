@@ -1,0 +1,634 @@
+[
+  {
+    "id": "sec-hero",
+    "page": "home",
+    "type": "hero",
+    "title": "Hero banner",
+    "subtitle": "",
+    "enabled": true,
+    "order": 0,
+    "config": {}
+  },
+  {
+    "id": "tpl-product-main",
+    "page": "product",
+    "type": "product_main",
+    "title": "Gallery & buy box",
+    "subtitle": "",
+    "enabled": true,
+    "order": 1,
+    "config": {
+      "buyBoxPosition": "right"
+    }
+  },
+  {
+    "id": "tpl-collection-header",
+    "page": "collection",
+    "type": "collection_header",
+    "title": "Category header",
+    "subtitle": "",
+    "enabled": true,
+    "order": 2,
+    "config": {
+      "showImage": true
+    }
+  },
+  {
+    "id": "tpl-about-hero",
+    "page": "about",
+    "type": "page_hero",
+    "title": "About Gaba National",
+    "subtitle": "",
+    "enabled": true,
+    "order": 3,
+    "config": {
+      "text": "Buy Home Appliances at Best Prices in Pakistan"
+    }
+  },
+  {
+    "id": "tpl-contact-hero",
+    "page": "contact",
+    "type": "page_hero",
+    "title": "Contact us",
+    "subtitle": "",
+    "enabled": true,
+    "order": 4,
+    "config": {
+      "text": "Questions about a product, an order or after-sales service? We're here to help."
+    }
+  },
+  {
+    "id": "tpl-blog-hero",
+    "page": "blog",
+    "type": "page_hero",
+    "title": "Guides & Blog",
+    "subtitle": "",
+    "enabled": true,
+    "order": 5,
+    "config": {
+      "text": "Buying advice and how-to guides for Gaba National appliances."
+    }
+  },
+  {
+    "id": "tpl-post-header",
+    "page": "blog_post",
+    "type": "post_header",
+    "title": "Post header",
+    "subtitle": "",
+    "enabled": true,
+    "order": 6,
+    "config": {
+      "showCover": true,
+      "showDate": true
+    }
+  },
+  {
+    "id": "sec-category-cards",
+    "page": "home",
+    "type": "category_cards",
+    "title": "Popular Categories",
+    "subtitle": "",
+    "enabled": true,
+    "order": 7,
+    "config": {
+      "categorySlugs": [
+        "kitchen-appliances",
+        "laundry",
+        "air-conditioner",
+        "blender-grinder"
+      ]
+    }
+  },
+  {
+    "id": "tpl-product-trust",
+    "page": "product",
+    "type": "trust_badges",
+    "title": "Trust badges",
+    "subtitle": "",
+    "enabled": true,
+    "order": 8,
+    "config": {
+      "items": []
+    }
+  },
+  {
+    "id": "tpl-collection-products",
+    "page": "collection",
+    "type": "collection_products",
+    "title": "Products",
+    "subtitle": "",
+    "enabled": true,
+    "order": 9,
+    "config": {
+      "sort": "featured"
+    }
+  },
+  {
+    "id": "tpl-about-content",
+    "page": "about",
+    "type": "content",
+    "title": "Who we are",
+    "subtitle": "",
+    "enabled": true,
+    "order": 10,
+    "config": {
+      "blocks": [
+        {
+          "id": "blk-mx7wiuddm",
+          "type": "paragraph",
+          "text": "Gaba National Electronics (GNE) makes home appliances for Pakistani households: air conditioners, refrigerators, laundry, water dispensers and kitchen appliances."
+        },
+        {
+          "id": "blk-mx7wiuddn",
+          "type": "heading",
+          "text": "Why shop with us",
+          "level": 2
+        },
+        {
+          "id": "blk-mx7wiuddo",
+          "type": "list",
+          "items": [
+            "**Nationwide Delivery:** 4 to 5 working days across Pakistan",
+            "**Same-Day in Karachi:** Fast delivery within Karachi",
+            "**Official Warranty:** Genuine Gaba National products",
+            "**Customer Support:** 021-32723323"
+          ],
+          "ordered": false
+        },
+        {
+          "id": "blk-mx7wiuddp",
+          "type": "paragraph",
+          "text": "**Head office:** Plot B/ Sector 6F Near Driving License Branch, Korangi, Karachi."
+        },
+        {
+          "id": "blk-mx7wiuddq",
+          "type": "button",
+          "text": "Shop all products",
+          "href": "/shop"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tpl-contact-details",
+    "page": "contact",
+    "type": "contact_details",
+    "title": "Get in touch",
+    "subtitle": "",
+    "enabled": true,
+    "order": 11,
+    "config": {}
+  },
+  {
+    "id": "tpl-blog-list",
+    "page": "blog",
+    "type": "blog_list",
+    "title": "All guides",
+    "subtitle": "",
+    "enabled": true,
+    "order": 12,
+    "config": {}
+  },
+  {
+    "id": "tpl-post-body",
+    "page": "blog_post",
+    "type": "post_body",
+    "title": "Post content",
+    "subtitle": "",
+    "enabled": true,
+    "order": 13,
+    "config": {}
+  },
+  {
+    "id": "sec-categories",
+    "page": "home",
+    "type": "category_strip",
+    "title": "Shop by Category",
+    "subtitle": "Find the right appliance for every room",
+    "enabled": false,
+    "order": 14,
+    "config": {}
+  },
+  {
+    "id": "tpl-product-warranty",
+    "page": "product",
+    "type": "warranty",
+    "title": "Official warranty",
+    "subtitle": "",
+    "enabled": true,
+    "order": 15,
+    "config": {
+      "text": "Covered by the official Gaba National warranty. Keep your invoice and warranty card; call customer care for service."
+    }
+  },
+  {
+    "id": "tpl-about-usps",
+    "page": "about",
+    "type": "usps",
+    "title": "Why shop with us",
+    "subtitle": "",
+    "enabled": true,
+    "order": 16,
+    "config": {}
+  },
+  {
+    "id": "tpl-contact-form",
+    "page": "contact",
+    "type": "contact_form",
+    "title": "Send us a message",
+    "subtitle": "We usually reply within one working day.",
+    "enabled": true,
+    "order": 17,
+    "config": {
+      "askEmail": true,
+      "askPhone": true
+    }
+  },
+  {
+    "id": "tpl-post-related",
+    "page": "blog_post",
+    "type": "related_posts",
+    "title": "More guides",
+    "subtitle": "",
+    "enabled": true,
+    "order": 18,
+    "config": {
+      "limit": 3,
+      "layout": "grid"
+    }
+  },
+  {
+    "id": "sec-best-sellers",
+    "page": "home",
+    "type": "products",
+    "title": "Best Sellers",
+    "subtitle": "",
+    "enabled": true,
+    "order": 19,
+    "config": {
+      "source": "bestSeller",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/shop?sort=featured"
+    }
+  },
+  {
+    "id": "tpl-product-specs",
+    "page": "product",
+    "type": "specs",
+    "title": "Specifications",
+    "subtitle": "",
+    "enabled": true,
+    "order": 20,
+    "config": {}
+  },
+  {
+    "id": "tpl-contact-map",
+    "page": "contact",
+    "type": "map",
+    "title": "Visit us in Karachi",
+    "subtitle": "",
+    "enabled": true,
+    "order": 21,
+    "config": {
+      "mapQuery": "Plot B/ Sector 6F Near Driving License Branch, Korangi, Karachi."
+    }
+  },
+  {
+    "id": "tpl-post-newsletter",
+    "page": "blog_post",
+    "type": "newsletter",
+    "title": "Newsletter",
+    "subtitle": "",
+    "enabled": false,
+    "order": 22,
+    "config": {}
+  },
+  {
+    "id": "sec-new-arrivals",
+    "page": "home",
+    "type": "products",
+    "title": "New Arrivals",
+    "subtitle": "",
+    "enabled": true,
+    "order": 23,
+    "config": {
+      "source": "newArrival",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": ""
+    }
+  },
+  {
+    "id": "tpl-product-description",
+    "page": "product",
+    "type": "description",
+    "title": "Description",
+    "subtitle": "",
+    "enabled": true,
+    "order": 24,
+    "config": {}
+  },
+  {
+    "id": "tpl-contact-faqs",
+    "page": "contact",
+    "type": "faqs",
+    "title": "Frequently asked questions",
+    "subtitle": "",
+    "enabled": false,
+    "order": 25,
+    "config": {}
+  },
+  {
+    "id": "sec-kitchen",
+    "page": "home",
+    "type": "products",
+    "title": "Kitchen Appliances",
+    "subtitle": "",
+    "enabled": true,
+    "order": 26,
+    "config": {
+      "source": "category",
+      "categorySlug": "kitchen-appliances",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/kitchen-appliances"
+    }
+  },
+  {
+    "id": "tpl-product-banner",
+    "page": "product",
+    "type": "product_banner",
+    "title": "Promotional banner",
+    "subtitle": "",
+    "enabled": false,
+    "order": 27,
+    "config": {
+      "href": "/shop",
+      "alt": ""
+    }
+  },
+  {
+    "id": "sec-blenders",
+    "page": "home",
+    "type": "products",
+    "title": "Blender & Grinder",
+    "subtitle": "",
+    "enabled": true,
+    "order": 28,
+    "config": {
+      "source": "category",
+      "categorySlug": "blender-grinder",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/blender-grinder"
+    }
+  },
+  {
+    "id": "tpl-product-related",
+    "page": "product",
+    "type": "related_products",
+    "title": "You may also like",
+    "subtitle": "",
+    "enabled": true,
+    "order": 29,
+    "config": {
+      "limit": 10,
+      "layout": "rail"
+    }
+  },
+  {
+    "id": "sec-ovens",
+    "page": "home",
+    "type": "products",
+    "title": "Electric Ovens",
+    "subtitle": "",
+    "enabled": true,
+    "order": 30,
+    "config": {
+      "source": "category",
+      "categorySlug": "electric-oven",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/electric-oven"
+    }
+  },
+  {
+    "id": "sec-air-fryers",
+    "page": "home",
+    "type": "products",
+    "title": "Air Fryers",
+    "subtitle": "",
+    "enabled": true,
+    "order": 31,
+    "config": {
+      "source": "category",
+      "categorySlug": "air-fryer",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/air-fryer"
+    }
+  },
+  {
+    "id": "sec-irons",
+    "page": "home",
+    "type": "products",
+    "title": "Irons & Garment Care",
+    "subtitle": "",
+    "enabled": true,
+    "order": 32,
+    "config": {
+      "source": "category",
+      "categorySlug": "iron",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/iron"
+    }
+  },
+  {
+    "id": "sec-dispensers",
+    "page": "home",
+    "type": "products",
+    "title": "Water Dispensers",
+    "subtitle": "",
+    "enabled": true,
+    "order": 33,
+    "config": {
+      "source": "category",
+      "categorySlug": "water-dispenser",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/water-dispenser"
+    }
+  },
+  {
+    "id": "sec-ac",
+    "page": "home",
+    "type": "products",
+    "title": "Air Conditioners",
+    "subtitle": "",
+    "enabled": true,
+    "order": 34,
+    "config": {
+      "source": "category",
+      "categorySlug": "air-conditioner",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/air-conditioner"
+    }
+  },
+  {
+    "id": "sec-laundry",
+    "page": "home",
+    "type": "products",
+    "title": "Washing Machines",
+    "subtitle": "",
+    "enabled": true,
+    "order": 35,
+    "config": {
+      "source": "category",
+      "categorySlug": "laundry",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/laundry"
+    }
+  },
+  {
+    "id": "sec-fridges",
+    "page": "home",
+    "type": "products",
+    "title": "Refrigerators",
+    "subtitle": "",
+    "enabled": true,
+    "order": 36,
+    "config": {
+      "source": "category",
+      "categorySlug": "refrigerator",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/refrigerator"
+    }
+  },
+  {
+    "id": "sec-freezers",
+    "page": "home",
+    "type": "products",
+    "title": "Freezers",
+    "subtitle": "",
+    "enabled": true,
+    "order": 37,
+    "config": {
+      "source": "category",
+      "categorySlug": "freezer",
+      "layout": "rail",
+      "limit": 12,
+      "showBanner": false,
+      "viewAllHref": "/collections/freezer"
+    }
+  },
+  {
+    "id": "sec-featured",
+    "page": "home",
+    "type": "products",
+    "title": "Featured Products",
+    "subtitle": "",
+    "enabled": true,
+    "order": 38,
+    "config": {
+      "source": "featured",
+      "layout": "grid",
+      "limit": 6,
+      "showBanner": true,
+      "viewAllHref": ""
+    }
+  },
+  {
+    "id": "sec-community",
+    "page": "home",
+    "type": "community",
+    "title": "Join the Gaba National Community",
+    "subtitle": "Real homes, real kitchens. Follow us for demos, recipes and offers.",
+    "enabled": true,
+    "order": 39,
+    "config": {
+      "limit": 8
+    }
+  },
+  {
+    "id": "sec-reviews",
+    "page": "home",
+    "type": "reviews",
+    "title": "What Our Customers Say",
+    "subtitle": "",
+    "enabled": true,
+    "order": 40,
+    "config": {
+      "limit": 9
+    }
+  },
+  {
+    "id": "sec-guides",
+    "page": "home",
+    "type": "guides",
+    "title": "Guides & Blog",
+    "subtitle": "Practical tips for buying and using your appliances",
+    "enabled": true,
+    "order": 41,
+    "config": {
+      "limit": 3
+    }
+  },
+  {
+    "id": "sec-faqs",
+    "page": "home",
+    "type": "faqs",
+    "title": "Frequently Asked Questions",
+    "subtitle": "",
+    "enabled": true,
+    "order": 42,
+    "config": {}
+  },
+  {
+    "id": "sec-about",
+    "page": "home",
+    "type": "rich_text",
+    "title": "About Gaba National",
+    "subtitle": "",
+    "enabled": true,
+    "order": 43,
+    "config": {
+      "body": "Gaba National Electronics (GNE) makes home appliances for Pakistani households: air conditioners, refrigerators, laundry, water dispensers and kitchen appliances."
+    }
+  },
+  {
+    "id": "sec-usps",
+    "page": "home",
+    "type": "usps",
+    "title": "Why shop with us",
+    "subtitle": "",
+    "enabled": true,
+    "order": 44,
+    "config": {}
+  },
+  {
+    "id": "sec-newsletter",
+    "page": "home",
+    "type": "newsletter",
+    "title": "Newsletter",
+    "subtitle": "",
+    "enabled": true,
+    "order": 45,
+    "config": {}
+  }
+]

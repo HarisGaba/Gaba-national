@@ -1,0 +1,159 @@
+[
+  {
+    "id": "cat-refrigerator",
+    "slug": "refrigerator",
+    "name": "Refrigerator",
+    "group": "main",
+    "icon": "fridge",
+    "order": 0
+  },
+  {
+    "id": "cat-freezer",
+    "slug": "freezer",
+    "name": "Freezer",
+    "group": "main",
+    "icon": "freezer",
+    "order": 1
+  },
+  {
+    "id": "cat-laundry",
+    "slug": "laundry",
+    "name": "Laundry",
+    "group": "main",
+    "icon": "laundry",
+    "order": 2
+  },
+  {
+    "id": "cat-air-conditioner",
+    "slug": "air-conditioner",
+    "name": "Air Conditioner",
+    "group": "main",
+    "icon": "ac",
+    "order": 3,
+    "blurb": "Inverter split ACs built for Pakistan's summers"
+  },
+  {
+    "id": "cat-water-dispenser",
+    "slug": "water-dispenser",
+    "name": "Water Dispenser",
+    "group": "main",
+    "icon": "dispenser",
+    "order": 4,
+    "image": "/uploads/catalog/6e94739a-water_despenser-01-02-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-household",
+    "slug": "household",
+    "name": "Household",
+    "group": "main",
+    "icon": "household",
+    "order": 5
+  },
+  {
+    "id": "cat-kitchen-appliances",
+    "slug": "kitchen-appliances",
+    "name": "Kitchen Appliances",
+    "group": "main",
+    "icon": "kitchen",
+    "order": 6,
+    "blurb": "Cookers, blenders, ovens and everyday kitchen helpers"
+  },
+  {
+    "id": "cat-sale",
+    "slug": "sale",
+    "name": "Azadi Sale",
+    "group": "main",
+    "icon": "sale",
+    "order": 7
+  },
+  {
+    "id": "cat-baby-washer",
+    "slug": "baby-washer",
+    "name": "Baby Washer",
+    "group": "sub",
+    "icon": "laundry",
+    "order": 8,
+    "parent": "laundry",
+    "image": "/uploads/catalog/a6c93ff7-baby_washer-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-air-fryer",
+    "slug": "air-fryer",
+    "name": "Air Fryer",
+    "group": "sub",
+    "icon": "fryer",
+    "order": 9,
+    "parent": "kitchen-appliances",
+    "image": "/uploads/catalog/6239c4fb-air_fryer-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-mini-refrigerator",
+    "slug": "mini-refrigerator",
+    "name": "Mini Refrigerator",
+    "group": "sub",
+    "icon": "fridge",
+    "order": 10,
+    "parent": "refrigerator",
+    "image": "/uploads/catalog/59c27c7e-bed_fridge-01_072b18ad-ce0a-42b4-8568-275d683d6f7d_300x_crop_center.png"
+  },
+  {
+    "id": "cat-blender-grinder",
+    "slug": "blender-grinder",
+    "name": "Blender & Grinder",
+    "group": "sub",
+    "icon": "blender",
+    "order": 11,
+    "parent": "kitchen-appliances",
+    "image": "/uploads/catalog/55a42b4f-juicer_blender_300x_crop_center.png"
+  },
+  {
+    "id": "cat-iron",
+    "slug": "iron",
+    "name": "Iron",
+    "group": "sub",
+    "icon": "iron",
+    "order": 12,
+    "parent": "household",
+    "image": "/uploads/catalog/64c4a197-dry_iron-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-electric-oven",
+    "slug": "electric-oven",
+    "name": "Electric Oven",
+    "group": "sub",
+    "icon": "oven",
+    "order": 13,
+    "parent": "kitchen-appliances",
+    "image": "/uploads/catalog/a702b0bc-electric_oven-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-egg-beater",
+    "slug": "egg-beater",
+    "name": "Egg Beater",
+    "group": "sub",
+    "icon": "beater",
+    "order": 14,
+    "parent": "kitchen-appliances",
+    "image": "/uploads/catalog/e1d30386-eggbeater-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-heater",
+    "slug": "heater",
+    "name": "Heater",
+    "group": "sub",
+    "icon": "heater",
+    "order": 15,
+    "parent": "household",
+    "image": "/uploads/catalog/6314373a-heater-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-vacuum-cleaner",
+    "slug": "vacuum-cleaner",
+    "name": "Vacuum Cleaner",
+    "group": "sub",
+    "icon": "vacuum",
+    "order": 16,
+    "parent": "household",
+    "image": "/uploads/catalog/108bbab4-cleaner-01_300x_crop_center.png"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hero-infrared-cooker",
+    "title": "Infrared Cooker",
+    "subtitle": "Energy-saving cooking by Gaba National",
+    "ctaLabel": "Shop Kitchen",
+    "ctaHref": "/collections/kitchen-appliances",
+    "imageDesktop": "/uploads/catalog/8754e911-infrared_cooker_banner_desktop.jpg",
+    "imageMobile": "/uploads/catalog/ffaffc56-infrared_cooker_banner_mobile.jpg",
+    "showText": false,
+    "status": "active",
+    "order": 0
+  },
+  {
+    "id": "hero-hand-blender",
+    "title": "Hand Blender",
+    "subtitle": "Blend, whisk and chop in seconds",
+    "ctaLabel": "Shop Blenders",
+    "ctaHref": "/collections/blender-grinder",
+    "imageDesktop": "/uploads/catalog/5d379c86-HAND_BLENDER_BANNER_DESKTOP.jpg",
+    "imageMobile": "/uploads/catalog/433507ad-HAND_BLENDER_BANNER_mobile.jpg",
+    "showText": false,
+    "status": "active",
+    "order": 1
+  },
+  {
+    "id": "hero-electric-oven",
+    "title": "Electric Oven",
+    "subtitle": "New arrival for everyday baking",
+    "ctaLabel": "Shop Ovens",
+    "ctaHref": "/collections/electric-oven",
+    "imageDesktop": "/uploads/catalog/2619fb10-oven_new_arrival_banner_desktop.jpg",
+    "imageMobile": "/uploads/catalog/3e9103d0-oven_new_arrival_banner_mobile_szie.jpg",
+    "showText": false,
+    "status": "active",
+    "order": 2
+  }
+]

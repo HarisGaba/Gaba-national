@@ -1,0 +1,192 @@
+[
+  {
+    "id": "page-shipping-policy",
+    "slug": "shipping-policy",
+    "title": "Shipping Policy",
+    "description": "",
+    "blocks": [
+      {
+        "id": "blk-mx7wiud70",
+        "type": "heading",
+        "text": "Delivery times",
+        "level": 2
+      },
+      {
+        "id": "blk-mx7wiud71",
+        "type": "list",
+        "items": [
+          "**Karachi:** same-day delivery is available.",
+          "**Rest of Pakistan:** 4 to 5 working days."
+        ],
+        "ordered": false
+      },
+      {
+        "id": "blk-mx7wiud72",
+        "type": "heading",
+        "text": "Delivery charges",
+        "level": 2
+      },
+      {
+        "id": "blk-mx7wiud73",
+        "type": "paragraph",
+        "text": "Delivery charges, if any, are shown at checkout before you place your order."
+      },
+      {
+        "id": "blk-mx7wiud74",
+        "type": "heading",
+        "text": "Order confirmation",
+        "level": 2
+      },
+      {
+        "id": "blk-mx7wiud75",
+        "type": "paragraph",
+        "text": "We call every customer to confirm the order before dispatch. You can follow your order any time on the [Track Order](/track) page with your order number and phone number."
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-12-03T19:12:33.595Z",
+    "order": 0
+  },
+  {
+    "id": "page-refund-policy",
+    "slug": "refund-policy",
+    "title": "Refund Policy",
+    "description": "",
+    "blocks": [
+      {
+        "id": "blk-mx7wiud76",
+        "type": "paragraph",
+        "text": "**Note for the Gaba National team:** replace this text with your official refund and return terms in Admin → Site & Checkout → Info pages."
+      },
+      {
+        "id": "blk-mx7wiud77",
+        "type": "paragraph",
+        "text": "For returns, replacements or refunds, please contact our customer care team with your order number. We will guide you through the process."
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-12-03T18:41:57.306Z",
+    "order": 1
+  },
+  {
+    "id": "page-warranty-policy",
+    "slug": "warranty-policy",
+    "title": "Warranty Policy",
+    "description": "How the official Gaba National warranty works.",
+    "blocks": [
+      {
+        "id": "blk-mx7wiud78",
+        "type": "callout",
+        "tone": "warning",
+        "text": "**Draft for the Gaba National team:** replace this text with your official warranty terms in Admin → Page Builder → Policy Pages."
+      },
+      {
+        "id": "blk-mx7wiud79",
+        "type": "paragraph",
+        "text": "Every Gaba National appliance is covered by the official Gaba National warranty. Coverage and duration depend on the product: check the warranty card in the box."
+      },
+      {
+        "id": "blk-mx7wiud7a",
+        "type": "heading",
+        "level": 2,
+        "text": "How to make a warranty claim"
+      },
+      {
+        "id": "blk-mx7wiud7b",
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Keep your invoice or order number and the warranty card.",
+          "Call customer care with the model number and a short description of the problem.",
+          "Our team will arrange inspection or repair as per the warranty terms."
+        ]
+      },
+      {
+        "id": "blk-mx7wiud7c",
+        "type": "button",
+        "text": "Contact customer care",
+        "href": "/contact"
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-12-03T18:41:57.306Z",
+    "order": 2
+  },
+  {
+    "id": "page-privacy-policy",
+    "slug": "privacy-policy",
+    "title": "Privacy Policy",
+    "description": "What information this website collects and how it is used.",
+    "blocks": [
+      {
+        "id": "blk-mx7wiud7d",
+        "type": "callout",
+        "tone": "warning",
+        "text": "**Draft for the Gaba National team:** replace this text with your official privacy policy (have it reviewed) in Admin → Page Builder → Policy Pages."
+      },
+      {
+        "id": "blk-mx7wiud7e",
+        "type": "heading",
+        "level": 2,
+        "text": "What we collect"
+      },
+      {
+        "id": "blk-mx7wiud7f",
+        "type": "list",
+        "items": [
+          "**Orders:** your name, phone number, delivery address, city, optional email and order notes, so we can confirm, deliver and support your order.",
+          "**Checkout:** if you type your phone or email at checkout and don't finish, we may contact you about the items in your cart.",
+          "**Visits:** pages viewed, the website or ad that brought you here, device type and approximate city. We do not store IP addresses.",
+          "**Advertising:** if enabled, the Meta (Facebook) Pixel records visits, add-to-cart and purchases to measure our ads."
+        ]
+      },
+      {
+        "id": "blk-mx7wiud7g",
+        "type": "heading",
+        "level": 2,
+        "text": "How long we keep it"
+      },
+      {
+        "id": "blk-mx7wiud7h",
+        "type": "paragraph",
+        "text": "Order records are kept for accounting and warranty. Visit data is deleted automatically after the period set by Gaba National."
+      },
+      {
+        "id": "blk-mx7wiud7i",
+        "type": "heading",
+        "level": 2,
+        "text": "Contact"
+      },
+      {
+        "id": "blk-mx7wiud7j",
+        "type": "paragraph",
+        "text": "To ask about or delete your data, [contact us](/contact)."
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-12-03T18:41:57.306Z",
+    "order": 3
+  },
+  {
+    "id": "page-terms",
+    "slug": "terms",
+    "title": "Terms & Conditions",
+    "description": "Terms for buying from the Gaba National online store.",
+    "blocks": [
+      {
+        "id": "blk-mx7wiud7k",
+        "type": "callout",
+        "tone": "warning",
+        "text": "**Draft for the Gaba National team:** replace this text with your official terms & conditions (have them reviewed) in Admin → Page Builder → Policy Pages."
+      },
+      {
+        "id": "blk-mx7wiud7l",
+        "type": "paragraph",
+        "text": "Prices are in Pakistani Rupees and may change without notice. Orders are confirmed by phone before dispatch. Product images are for illustration; specifications may vary slightly by batch."
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-12-03T18:41:57.306Z",
+    "order": 4
+  }
+]

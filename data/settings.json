@@ -1,0 +1,171 @@
+{
+  "brand": {
+    "name": "Gaba National",
+    "shortName": "GNE",
+    "tagline": "Buy Home Appliances at Best Prices in Pakistan",
+    "logo": "/uploads/catalog/df37920f-GABA.png",
+    "primaryColor": "#ec2422"
+  },
+  "announcements": [
+    "Delivery time: 4 to 5 working days across Pakistan. Same-day delivery in Karachi.",
+    "Official Gaba National warranty on every appliance."
+  ],
+  "usps": [
+    {
+      "title": "Nationwide Delivery",
+      "text": "4 to 5 working days across Pakistan"
+    },
+    {
+      "title": "Same-Day in Karachi",
+      "text": "Fast delivery within Karachi"
+    },
+    {
+      "title": "Official Warranty",
+      "text": "Genuine Gaba National products"
+    },
+    {
+      "title": "Customer Support",
+      "text": "021-32723323"
+    }
+  ],
+  "contact": {
+    "address": "Plot B/ Sector 6F Near Driving License Branch, Korangi, Karachi.",
+    "phones": [
+      "021-32723323",
+      "021-32770863"
+    ],
+    "email": "info@gabanational.net",
+    "whatsapp": "",
+    "hours": ""
+  },
+  "socials": [
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/gabanational.net"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://instagram.com/gabanational/"
+    },
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/company/gabanationalelectronics"
+    }
+  ],
+  "footer": {
+    "about": "Gaba National Electronics (GNE) makes home appliances for Pakistani households: air conditioners, refrigerators, laundry, water dispensers and kitchen appliances.",
+    "columns": [
+      {
+        "title": "Information",
+        "links": [
+          {
+            "label": "Blogs",
+            "href": "/blog"
+          },
+          {
+            "label": "Complaint",
+            "href": "https://gabanational.net/complaint-form/"
+          },
+          {
+            "label": "Contact us",
+            "href": "/contact"
+          },
+          {
+            "label": "Refund Policy",
+            "href": "/policies/refund-policy"
+          },
+          {
+            "label": "Shipping Policy",
+            "href": "/policies/shipping-policy"
+          },
+          {
+            "label": "Track Your Order",
+            "href": "/track"
+          },
+          {
+            "label": "About us",
+            "href": "/about"
+          },
+          {
+            "label": "Warranty Policy",
+            "href": "/policies/warranty-policy"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/policies/privacy-policy"
+          },
+          {
+            "label": "Terms & Conditions",
+            "href": "/policies/terms"
+          }
+        ]
+      }
+    ],
+    "copyright": "Copyright © {year} Gaba National. All Rights Reserved.",
+    "paymentBadges": [
+      "Cash on Delivery",
+      "Visa",
+      "Mastercard",
+      "Bank Transfer"
+    ]
+  },
+  "newsletter": {
+    "title": "Get deals in your inbox",
+    "text": "New arrivals, sale alerts and appliance guides from Gaba National."
+  },
+  "featureBanner": {
+    "image": "/uploads/catalog/26841a45-750x800_Feature_Prodcut_Banner.png",
+    "href": "/collections/water-dispenser",
+    "alt": "Gaba National feature products: T3 Inverter AC, water dispenser and table-top water dispenser"
+  },
+  "seo": {
+    "title": "Gaba National | Buy Home Appliances at Best Prices in Pakistan",
+    "description": "Official Gaba National (GNE) store: inverter ACs, refrigerators, washing machines, water dispensers and kitchen appliances with delivery across Pakistan."
+  },
+  "checkout": {
+    "orderPrefix": "GN",
+    "shippingFee": 0,
+    "freeShippingOver": null,
+    "payments": {
+      "cod": {
+        "enabled": true,
+        "label": "Cash on Delivery",
+        "instructions": "Pay in cash when your order is delivered."
+      },
+      "bank_transfer": {
+        "enabled": true,
+        "label": "Bank Transfer",
+        "instructions": "Transfer the order total to our bank account. Account details will be shared on confirmation call. Please mention your order number as the reference."
+      },
+      "card": {
+        "enabled": false,
+        "label": "Debit / Credit Card",
+        "instructions": "Online card payment is coming soon."
+      }
+    },
+    "coupons": []
+  },
+  "tracking": {
+    "facebookPixelId": ""
+  },
+  "courier": {
+    "leopards": {
+      "mode": "mock",
+      "apiKey": "",
+      "apiPassword": "",
+      "baseUrl": "https://merchantapi.leopardscourier.com/api/",
+      "originCity": "self",
+      "shipperName": "Gaba National",
+      "shipperPhone": "021-32723323",
+      "shipperEmail": "info@gabanational.net",
+      "shipperAddress": "Plot B/ Sector 6F Near Driving License Branch, Korangi, Karachi.",
+      "trackingUrlTemplate": "https://www.leopardscourier.com/leopards-tracking?cn={cn}",
+      "defaultWeightGrams": 1000
+    }
+  },
+  "analytics": {
+    "abandonAfterMinutes": 45,
+    "retentionDays": 180
+  },
+  "pages": []
+}

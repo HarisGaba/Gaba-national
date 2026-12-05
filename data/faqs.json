@@ -1,0 +1,37 @@
+[
+  {
+    "id": "faq-1",
+    "question": "How long does delivery take?",
+    "answer": "Delivery takes 4 to 5 working days across Pakistan. Orders within Karachi can be delivered the same day.",
+    "status": "published",
+    "order": 0
+  },
+  {
+    "id": "faq-2",
+    "question": "How can I track my order?",
+    "answer": "Use the Track Your Order link in the footer. It opens Leopards Courier tracking, where you can enter your tracking number.",
+    "status": "published",
+    "order": 1
+  },
+  {
+    "id": "faq-3",
+    "question": "Are Gaba National products covered by warranty?",
+    "answer": "Yes. Products carry the official Gaba National warranty. Coverage depends on the product, so check the warranty card in the box or call us with your model number.",
+    "status": "published",
+    "order": 2
+  },
+  {
+    "id": "faq-4",
+    "question": "How do I register a complaint?",
+    "answer": "Use the complaint form linked in the footer, or call 021-32723323 with your model number and purchase details.",
+    "status": "published",
+    "order": 3
+  },
+  {
+    "id": "faq-5",
+    "question": "What is your refund policy?",
+    "answer": "Please see our Refund Policy page for eligibility and the return process.",
+    "status": "published",
+    "order": 4
+  }
+]

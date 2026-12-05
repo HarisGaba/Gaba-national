@@ -1,0 +1,18 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# admin uploads & runtime data are content: keep them in git or back them up deliberately
+data/*.tmp
+# Customer & account data: never commit (contains PII and password hashes). Back it up instead.
+data/orders.json
+data/users.json
+data/subscribers.json
+
+# Local dev OTP outbox and analytics (PII)
+data/dev-otp-outbox.jsonl
+data/analytics/
+data/cartFlags.json
