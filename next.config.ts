@@ -36,9 +36,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Vercel: bundle the uploaded images (data/uploads) with the route that serves them.
+  // Vercel: bundle the data files and uploaded images, which the code reads from disk at runtime.
   outputFileTracingIncludes: {
     "/uploads/**": ["./data/uploads/**/*"],
+    // Every server route reads the site content (settings, products, pages…) from data/*.json.
+    "/**": ["./data/*.json"],
   },
   async headers() {
     return [
