@@ -17,6 +17,7 @@ import { Markdown } from "@/components/ui/Markdown";
 import { ContentBlocks } from "./ContentBlocks";
 import { ContactForm } from "./ContactForm";
 import { cn, waLink } from "@/lib/utils";
+import { toCardProducts, toListProducts } from "@/lib/product-card";
 
 /**
  * One renderer for every page built in /admin → Page Builder.
@@ -219,7 +220,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       return (
         <section className="container-page pt-14">
           <SectionHeader title={s.title || "You may also like"} subtitle={s.subtitle} />
-          {c.layout === "grid" ? <ProductGrid products={related} /> : <ProductRail products={related} viewAllHref={primary ? `/collections/${primary.slug}` : "/shop"} />}
+          {c.layout === "grid" ? <ProductGrid products={toCardProducts(related)} /> : <ProductRail products={toCardProducts(related)} viewAllHref={primary ? `/collections/${primary.slug}` : "/shop"} />}
         </section>
       );
     }
@@ -266,7 +267,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
         <div className="container-page py-8">
           {items.length ? (
             <ShopView
-              products={items}
+              products={toListProducts(items)}
               tabs={children.map((x) => ({ slug: x.slug, name: x.name, family: categoryFamily(x.slug, categories) }))}
               categoryNames={Object.fromEntries(categories.map((x) => [x.slug, x.name]))}
               initial={{ q: sp.q, category: sp.category, sort: sp.sort ?? c.sort, brand: sp.brand }}
@@ -482,11 +483,18 @@ function pickProducts(section: PageSection, products: Product[], categories: Cat
   }
 }
 
+/** Homepage rows lead with in-stock, highlighted, priced products. */
+function rowRank(p: Product): number {
+  return (p.available ? 8 : 0) + (p.flags.bestSeller || p.flags.featured || p.flags.newArrival ? 4 : 0) + (p.price > 0 ? 2 : 0) + (p.images.length ? 1 : 0);
+}
+
 function ProductsSection({ section, products, categories, banner }: { section: PageSection; products: Product[]; categories: Category[]; banner?: { image: string; href: string; alt: string } }) {
   // In-stock first, so rows lead with things people can buy.
-  const items = pickProducts(section, products, categories)
-    .sort((a, b) => Number(b.available) - Number(a.available))
-    .slice(0, section.config.limit ?? 10);
+  const items = toCardProducts(
+    pickProducts(section, products, categories)
+      .sort((a, b) => rowRank(b) - rowRank(a))
+      .slice(0, section.config.limit ?? 10),
+  );
   if (!items.length) return null;
   const viewAll = section.config.viewAllHref || undefined;
   const withBanner = section.config.showBanner && banner;
@@ -507,11 +515,11 @@ function ProductsSection({ section, products, categories, banner }: { section: P
       </div>
     );
   } else if (section.config.layout === "rail") {
-    body = <ProductRail products={items} viewAllHref={viewAll} />;
+    body = <ProductRail products={toCardProducts(items)} viewAllHref={viewAll} />;
   } else if (section.config.layout === "tabs") {
-    body = <TabbedProducts products={items} tabs={categories.filter((x) => x.icon !== "sale").map((x) => ({ slug: x.slug, name: x.name }))} />;
+    body = <TabbedProducts products={toCardProducts(items)} tabs={categories.filter((x) => x.icon !== "sale").map((x) => ({ slug: x.slug, name: x.name }))} />;
   } else {
-    body = <ProductGrid products={items} />;
+    body = <ProductGrid products={toCardProducts(items)} />;
   }
   return (
     <section className="container-page pt-12 sm:pt-14">

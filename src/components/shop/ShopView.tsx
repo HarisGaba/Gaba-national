@@ -105,6 +105,12 @@ export function ShopView({
 
   const visibleTabs = tabs.filter((t) => counts[t.slug] > 0 || t.slug === tab);
 
+  // Show the list in pages so big categories stay fast on phones.
+  const PAGE = 48;
+  const [limit, setLimit] = useState(PAGE);
+  useEffect(() => setLimit(PAGE), [q, tab, sort, brand, inStock]);
+  const shown = results.slice(0, limit);
+
   return (
     <div>
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
@@ -179,7 +185,19 @@ export function ShopView({
       </p>
 
       {results.length ? (
-        <ProductGrid products={results} columns={4} />
+        <>
+          <ProductGrid products={shown} columns={4} />
+          {results.length > shown.length && (
+            <div className="mt-8 flex flex-col items-center gap-2">
+              <p className="text-sm text-muted">
+                Showing {shown.length} of {results.length}
+              </p>
+              <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="btn-outline min-w-48">
+                Show more products
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="rounded-xl border border-dashed border-line py-16 text-center">
           <p className="font-semibold">No products found</p>

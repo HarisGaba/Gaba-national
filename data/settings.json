@@ -113,13 +113,13 @@
       "slug": "haier",
       "name": "Haier",
       "color": "#005aab",
-      "tagline": "Inverter ACs, refrigerators, washing machines and LED TVs"
+      "tagline": "Inverter ACs, refrigerators, freezers, washing machines, LED TVs and microwaves"
     },
     {
       "slug": "gree",
       "name": "Gree",
       "color": "#0068b7",
-      "tagline": "Inverter air conditioners"
+      "tagline": "Inverter and split air conditioners"
     },
     {
       "slug": "dawlance",
@@ -143,13 +143,13 @@
       "slug": "tcl",
       "name": "TCL",
       "color": "#e1251b",
-      "tagline": "QLED & smart TVs and inverter ACs"
+      "tagline": "QLED & Google TVs, inverter ACs and washing machines"
     },
     {
       "slug": "ecostar",
       "name": "EcoStar",
       "color": "#1d4e9e",
-      "tagline": "LED TVs and inverter ACs"
+      "tagline": "Inverter ACs, LED TVs, UPS, washing machines and microwave ovens"
     },
     {
       "slug": "kenwood",
@@ -179,47 +179,29 @@
       "slug": "longi",
       "name": "Longi",
       "color": "#e60012",
-      "tagline": "Tier-1 N-Type and bifacial solar panels"
+      "tagline": "Hi-MO N-Type and bifacial solar modules"
     },
     {
       "slug": "jinko-solar",
       "name": "Jinko Solar",
       "color": "#1b5aa6",
-      "tagline": "Tiger Neo N-Type solar panels"
+      "tagline": "Tiger Neo N-Type TOPCon solar modules"
     },
     {
       "slug": "canadian-solar",
       "name": "Canadian Solar",
       "color": "#d71920",
-      "tagline": "High-efficiency mono and bifacial solar panels"
-    },
-    {
-      "slug": "inverex",
-      "name": "Inverex",
-      "color": "#0a7f4f",
-      "tagline": "Hybrid solar inverters and lithium batteries"
+      "tagline": "HiKu mono and BiHiKu bifacial solar modules"
     },
     {
       "slug": "gfc",
       "name": "GFC",
       "color": "#d81f26",
-      "tagline": "AC/DC inverter ceiling, pedestal and bracket fans"
-    },
-    {
-      "slug": "pak-fan",
-      "name": "Pak Fan",
-      "color": "#1a4f9c",
-      "tagline": "AC/DC inverter ceiling and bracket fans"
-    },
-    {
-      "slug": "royal-fans",
-      "name": "Royal Fans",
-      "color": "#8f1d21",
-      "tagline": "AC/DC inverter ceiling and pedestal fans"
+      "tagline": "AC and inverter ceiling fans"
     }
   ],
   "featureBanner": {
-    "image": "/banners/feature-portrait.svg",
+    "image": "/banners/feature-portrait.jpg",
     "href": "/collections/solar",
     "alt": "Go solar with Sind Radio House: panels, hybrid inverters, batteries and AC/DC fans"
   },

@@ -94,8 +94,8 @@
     "enabled": true,
     "order": 6,
     "config": {
-      "image": "/banners/promo-order.svg",
-      "mobileImage": "/banners/promo-order-mobile.svg",
+      "image": "/banners/promo-order.jpg",
+      "mobileImage": "/banners/promo-order-mobile.jpg",
       "href": "/contact",
       "alt": "Need any electronic item? Call or WhatsApp 0300-2668588"
     }

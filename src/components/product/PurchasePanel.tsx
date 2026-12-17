@@ -5,11 +5,11 @@ import type { Product } from "@/types/catalog";
 import { Icon } from "@/components/ui/Icon";
 import { useStore } from "@/components/cart/StoreProvider";
 import { Price } from "./Price";
-import { cn, colorFor } from "@/lib/utils";
+import { cn, colorFor, telLink, waLink } from "@/lib/utils";
 
 /** Swatch/variant choice, quantity and add-to-cart. Used by the product page and quick view. */
 export function PurchasePanel({ product }: { product: Product }) {
-  const { add, openCart } = useStore();
+  const { add, openCart, whatsapp, phone } = useStore();
   const [swatch, setSwatch] = useState<string | null>(product.swatches[0]?.name ?? null);
   const [variantId, setVariantId] = useState<string | null>(
     product.variants.find((v) => v.available)?.id ?? product.variants[0]?.id ?? null,
@@ -69,6 +69,27 @@ export function PurchasePanel({ product }: { product: Product }) {
         </div>
       )}
 
+      {available && !(price > 0) && (whatsapp || phone) ? (
+        <div className="space-y-3">
+          <p className="rounded-lg bg-brand-soft px-3 py-2 text-sm text-ink-soft">Get today&apos;s best price and availability from our team.</p>
+          {(whatsapp || phone) && (
+            <a
+              href={waLink((whatsapp || phone)!, `Assalam o Alaikum, please share the price of ${product.title}${product.model ? ` (${product.model})` : ""}${variant && product.variants.length > 1 ? ` – ${variant.title}` : ""}.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#25d366] font-bold uppercase tracking-wide text-white transition hover:bg-[#1ebe5a]"
+            >
+              <Icon name="whatsapp" size={18} /> Ask for price on WhatsApp
+            </a>
+          )}
+          {phone && (
+            <a href={telLink(phone)} className="btn-dark h-11 w-full uppercase tracking-wide">
+              <Icon name="phone" size={16} /> Call {phone}
+            </a>
+          )}
+        </div>
+      ) : (
+      <>
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center rounded-md border border-line">
           <button type="button" className="grid h-11 w-10 place-items-center hover:text-brand" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">
@@ -99,6 +120,8 @@ export function PurchasePanel({ product }: { product: Product }) {
         >
           Buy it now
         </button>
+      )}
+      </>
       )}
     </div>
   );

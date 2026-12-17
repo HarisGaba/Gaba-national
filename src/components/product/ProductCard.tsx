@@ -6,11 +6,12 @@ import { Icon } from "@/components/ui/Icon";
 import { useStore } from "@/components/cart/StoreProvider";
 import { ProductMedia } from "./ProductMedia";
 import { Price } from "./Price";
-import { cn, colorFor, discountPercent } from "@/lib/utils";
+import { cn, colorFor, discountPercent, waLink } from "@/lib/utils";
 
 /** Clean white product card in the blue/white brand style. Fits 2-up on a 360px phone. */
 export function ProductCard({ product, className }: { product: Product; className?: string }) {
-  const { add, openQuickView } = useStore();
+  const { add, openQuickView, whatsapp, phone } = useStore();
+  const contactNumber = whatsapp || phone;
   const off = discountPercent(product.price, product.compareAtPrice);
   const needsChoice = product.swatches.length > 1 || product.variants.length > 1;
   // Admin-defined swatches win; otherwise show colour variants as dots.
@@ -64,6 +65,17 @@ export function ProductCard({ product, className }: { product: Product; classNam
         )}
         <Price price={product.price} compareAtPrice={product.compareAtPrice} size="sm" className="mt-1.5 justify-center" />
         <span className="flex-1" aria-hidden="true" />
+        {product.available && !(product.price > 0) && contactNumber ? (
+          <a
+            href={waLink(contactNumber, `Assalam o Alaikum, please share the price of ${product.title}${product.model ? ` (${product.model})` : ""}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[#25d366]/10 px-2 text-[11px] font-bold uppercase tracking-wide text-[#128c4a] transition hover:bg-[#25d366] hover:text-white"
+          >
+            <Icon name="whatsapp" size={14} className="hidden shrink-0 sm:block" />
+            <span className="truncate">Ask price</span>
+          </a>
+        ) : (
         <button
           type="button"
           disabled={!product.available}
@@ -73,6 +85,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
           <Icon name="cart" size={14} className="hidden shrink-0 sm:block" />
           <span className="truncate">{product.available ? (needsChoice ? "Select options" : "Add to cart") : "Sold out"}</span>
         </button>
+        )}
       </div>
     </article>
   );

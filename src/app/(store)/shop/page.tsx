@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { categoryFamily, getCategories, getProducts } from "@/lib/content";
 import { ShopView } from "@/components/shop/ShopView";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { toListProducts } from "@/lib/product-card";
 
 export const metadata: Metadata = { title: "All Products" };
 
@@ -17,7 +18,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
       <p className="mt-1 text-sm text-muted">Solar panels, AC/DC fans, inverters, ACs and home appliances from Pakistan&apos;s top brands.</p>
       <div className="mt-6">
         <ShopView
-          products={products}
+          products={toListProducts(products)}
           tabs={tabs}
           categoryNames={Object.fromEntries(categories.map((c) => [c.slug, c.name]))}
           initial={{ q: sp.q, category: sp.category, sort: sp.sort, brand: sp.brand }}

@@ -38,7 +38,6 @@ export function Header({
   whatsapp,
   nav,
   brands = [],
-  searchIndex,
 }: {
   brandName: string;
   logo: string;
@@ -46,7 +45,6 @@ export function Header({
   whatsapp?: string;
   nav: NavCategory[];
   brands?: BrandInfo[];
-  searchIndex: SearchItem[];
 }) {
   const { count, openCart } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,7 +67,7 @@ export function Header({
         </Link>
 
         <div className="hidden flex-1 lg:block">
-          <SearchBox items={searchIndex} />
+          <SearchBox />
         </div>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
@@ -113,7 +111,7 @@ export function Header({
       </div>
 
       <div className="container-page pb-3 lg:hidden">
-        <SearchBox items={searchIndex} />
+        <SearchBox />
       </div>
 
       {/* Category navigation */}
@@ -248,13 +246,29 @@ export function Header({
   );
 }
 
-function SearchBox({ items }: { items: SearchItem[] }) {
+let indexPromise: Promise<SearchItem[]> | null = null;
+/** The search index is fetched once, the first time a shopper uses search. */
+function loadSearchIndex(): Promise<SearchItem[]> {
+  indexPromise ??= fetch("/api/search-index")
+    .then((r) => (r.ok ? (r.json() as Promise<SearchItem[]>) : []))
+    .catch(() => {
+      indexPromise = null;
+      return [];
+    });
+  return indexPromise;
+}
+
+function SearchBox() {
   const router = useRouter();
+  const [items, setItems] = useState<SearchItem[]>([]);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const wrap = useRef<HTMLDivElement>(null);
   const results = useMemo(() => searchItems(items, q).slice(0, 6), [items, q]);
+  const ensureIndex = () => {
+    if (!items.length) loadSearchIndex().then(setItems);
+  };
 
   useEffect(() => {
     const close = (e: MouseEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false);
@@ -284,10 +298,14 @@ function SearchBox({ items }: { items: SearchItem[] }) {
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
+            ensureIndex();
             setOpen(true);
             setActive(-1);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            ensureIndex();
+            setOpen(true);
+          }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
               e.preventDefault();

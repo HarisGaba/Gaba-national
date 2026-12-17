@@ -7,6 +7,7 @@ import { ShopView } from "@/components/shop/ShopView";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Icon } from "@/components/ui/Icon";
 import { waLink } from "@/lib/utils";
+import { toListProducts } from "@/lib/product-card";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | undefined>> };
 
@@ -47,7 +48,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
       </div>
       <div className="container-page py-8">
         {items.length ? (
-          <ShopView products={items} tabs={tabs} categoryNames={Object.fromEntries(categories.map((c) => [c.slug, c.name]))} initial={{ q: sp.q, category: sp.category, sort: sp.sort }} />
+          <ShopView products={toListProducts(items)} tabs={tabs} categoryNames={Object.fromEntries(categories.map((c) => [c.slug, c.name]))} initial={{ q: sp.q, category: sp.category, sort: sp.sort }} />
         ) : (
           <div className="rounded-2xl border border-dashed border-line px-4 py-16 text-center">
             <Icon name="award" size={40} className="mx-auto text-brand" />
