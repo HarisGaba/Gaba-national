@@ -11,7 +11,10 @@ export { StoreError } from "./types";
 export type { ContentStore } from "./types";
 
 /** The data folder shipped with the app (read-only on Vercel). */
-const BUNDLED_DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR || "data");
+// Written so the build's file tracer does not bundle the whole project folder into every
+// function; next.config.ts lists the data files each route needs instead.
+const projectRoot: string = Reflect.get(process, "cwd").call(process);
+const BUNDLED_DATA_DIR = path.resolve(projectRoot, process.env.DATA_DIR || "data");
 
 /**
  * Vercel's filesystem is read-only except /tmp, so on Vercel the JSON files are copied
