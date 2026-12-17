@@ -6,9 +6,12 @@ import { useRef, useState } from "react";
 import type { Category, Product } from "@/types/catalog";
 import { Icon } from "@/components/ui/Icon";
 import { discountPercent, extractModel, formatPrice, slugify } from "@/lib/utils";
-import { api, ImageField, move, Panel, ReorderButtons, Select, TextArea, TextInput, Toggle, uploadImage, useAdminUi } from "./ui";
+import { api, ImageField, ImageSizeNote, move, Panel, ReorderButtons, Select, TextArea, TextInput, Toggle, uploadImage, useAdminUi } from "./ui";
+import { IMAGE_SIZES, readImageSize, sizeWarning } from "@/lib/image-sizes";
 
-export function ProductForm({ initial, categories }: { initial: Product; categories: Category[] }) {
+const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL || "https://yourstore.pk").replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+export function ProductForm({ initial, categories, brands = [] }: { initial: Product; categories: Category[]; brands?: string[] }) {
   const router = useRouter();
   const { toast, confirm } = useAdminUi();
   const isNew = !initial.id;
@@ -57,9 +60,15 @@ export function ProductForm({ initial, categories }: { initial: Product; categor
     setUploading(true);
     try {
       const urls: string[] = [];
-      for (const f of Array.from(files)) urls.push(await uploadImage(f));
+      const warnings: string[] = [];
+      for (const f of Array.from(files)) {
+        const warning = sizeWarning(IMAGE_SIZES.product, await readImageSize(f));
+        if (warning) warnings.push(`${f.name}: ${warning}`);
+        urls.push(await uploadImage(f));
+      }
       setP((x) => ({ ...x, images: [...x.images, ...urls.map((src) => ({ src, alt: x.title }))] }));
       toast("success", `${urls.length} image${urls.length > 1 ? "s" : ""} uploaded. Save to publish.`);
+      if (warnings.length) toast("warning", warnings.join(" "));
     } catch (e) {
       toast("error", (e as Error).message);
     } finally {
@@ -120,10 +129,10 @@ export function ProductForm({ initial, categories }: { initial: Product; categor
                   ...(!p.model || p.model === extractModel(p.title) ? { model: extractModel(v) ?? p.model } : {}),
                 })
               }
-              placeholder="e.g. Gaba National 3 in 1 Blender and Grinder GN-8324"
+              placeholder="e.g. Longi Hi-MO 585W N-Type Bifacial Solar Panel"
             />
             <div className="grid gap-4 sm:grid-cols-2">
-              <TextInput label="Model code" value={p.model} onChange={(v) => set({ model: v })} placeholder="GN-8324" hint="Detected from the title automatically." />
+              <TextInput label="Model code" value={p.model} onChange={(v) => set({ model: v })} placeholder="e.g. LR5-72HTH-585M" hint="Detected from the title automatically." />
               <TextInput
                 label="URL handle"
                 value={p.handle}
@@ -134,15 +143,25 @@ export function ProductForm({ initial, categories }: { initial: Product; categor
                 hint={`/products/${p.handle || "…"}`}
               />
             </div>
+            <label className="block">
+              <span className="field-label">Brand</span>
+              <input list="brand-options" value={p.vendor} onChange={(e) => set({ vendor: e.target.value })} placeholder="Choose or type a brand" className="field-input" />
+              <datalist id="brand-options">
+                {brands.map((b) => (
+                  <option key={b} value={b} />
+                ))}
+              </datalist>
+              <span className="field-hint block">The product appears on that brand&apos;s page and in the shop&apos;s brand filter. Manage the brand list in Site &amp; Checkout → Brands.</span>
+            </label>
             <TextArea label="Description" rows={6} value={p.description} onChange={(v) => set({ description: v })} />
           </Panel>
 
           <Panel title="Search engine (SEO)" description="How this product looks on Google and when shared on Facebook/WhatsApp. Leave empty to generate from the title and description.">
             <div className="rounded-lg border border-line bg-white p-4" aria-label="Google preview">
-              <p className="truncate text-xs text-emerald-800">gabanational.net › products › {p.handle || "…"}</p>
-              <p className="mt-0.5 line-clamp-1 text-lg text-[#1a0dab]">{(p.seoTitle || `${p.title || "Product title"} Price in Pakistan`) + " | Gaba National"}</p>
+              <p className="truncate text-xs text-emerald-800">{SITE_HOST} › products › {p.handle || "…"}</p>
+              <p className="mt-0.5 line-clamp-1 text-lg text-[#1a0dab]">{(p.seoTitle || `${p.title || "Product title"} Price in Pakistan`) + " | Sind Radio House"}</p>
               <p className="mt-0.5 line-clamp-2 text-sm text-ink-soft">
-                {p.seoDescription || (p.description || "").replace(/\s+/g, " ").slice(0, 155) || "Buy at the best price in Pakistan from Gaba National. Official warranty, delivery nationwide."}
+                {p.seoDescription || (p.description || "").replace(/\s+/g, " ").slice(0, 155) || "Buy at the best price in Pakistan from Sind Radio House, Karachi. Genuine products with official warranty."}
               </p>
             </div>
             <TextInput
@@ -174,6 +193,7 @@ export function ProductForm({ initial, categories }: { initial: Product; categor
           </Panel>
 
           <Panel title="Images" description="The first image is the main one. Use the arrows to reorder.">
+            <ImageSizeNote spec={IMAGE_SIZES.product} />
             {p.images.length > 0 && (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {p.images.map((img, i) => (
@@ -337,7 +357,7 @@ export function ProductForm({ initial, categories }: { initial: Product; categor
               label="Promotional banner"
               value={p.overrides?.banner?.image}
               onChange={(v) => setOverrides({ banner: { href: "", alt: "", ...p.overrides?.banner, image: v } })}
-              aspect="aspect-[16/4]"
+              size="promoBanner"
               hint="Shown on this product's page instead of the template banner (even if that one is hidden)."
             />
             {p.overrides?.banner?.image && (

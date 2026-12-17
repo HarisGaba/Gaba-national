@@ -51,7 +51,7 @@ export async function GET(req: Request) {
     return new NextResponse(body, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="gaba-carts-${status}-${format}-${date}.csv"`,
+        "Content-Disposition": `attachment; filename="srh-carts-${status}-${format}-${date}.csv"`,
         "Cache-Control": "no-store",
       },
     });

@@ -1,37 +1,51 @@
 [
   {
     "id": "faq-1",
-    "question": "How long does delivery take?",
-    "answer": "Delivery takes 4 to 5 working days across Pakistan. Orders within Karachi can be delivered the same day.",
+    "question": "Are your products original with warranty?",
+    "answer": "Yes. We are an authorised dealer and every product is genuine, sold with the manufacturer's official warranty card. Keep your invoice for warranty claims.",
     "status": "published",
     "order": 0
   },
   {
     "id": "faq-2",
-    "question": "How can I track my order?",
-    "answer": "Use the Track Your Order link in the footer. It opens Leopards Courier tracking, where you can enter your tracking number.",
+    "question": "Do you deliver outside Karachi?",
+    "answer": "Yes. We deliver across Karachi and book nationwide delivery by courier. Large items such as ACs and refrigerators are delivered by our own loader in Karachi.",
     "status": "published",
     "order": 1
   },
   {
     "id": "faq-3",
-    "question": "Are Gaba National products covered by warranty?",
-    "answer": "Yes. Products carry the official Gaba National warranty. Coverage depends on the product, so check the warranty card in the box or call us with your model number.",
+    "question": "Do you install ACs and solar systems?",
+    "answer": "Yes. Ask for installation when you order. AC installation and solar system installation (panels, structure, inverter and wiring) are quoted separately according to your site.",
     "status": "published",
     "order": 2
   },
   {
     "id": "faq-4",
-    "question": "How do I register a complaint?",
-    "answer": "Use the complaint form linked in the footer, or call 021-32723323 with your model number and purchase details.",
+    "question": "What is an AC/DC fan?",
+    "answer": "An AC/DC inverter fan runs on normal WAPDA supply and directly on DC from solar panels or a battery. It uses up to 60% less electricity and keeps running during load-shedding.",
     "status": "published",
     "order": 3
   },
   {
     "id": "faq-5",
-    "question": "What is your refund policy?",
-    "answer": "Please see our Refund Policy page for eligibility and the return process.",
+    "question": "How many solar panels do I need?",
+    "answer": "It depends on your load. A typical home running fans, lights, a fridge and one 1.5-ton inverter AC in the daytime needs about 5–6 kW of panels with a 6 kW hybrid inverter. WhatsApp us your bill and we'll suggest a system.",
     "status": "published",
     "order": 4
+  },
+  {
+    "id": "faq-6",
+    "question": "How can I pay?",
+    "answer": "Cash on delivery, bank transfer, or pay at the shop. Prices of some items change with the market, so we confirm the final price on the order call.",
+    "status": "published",
+    "order": 5
+  },
+  {
+    "id": "faq-7",
+    "question": "How can I track my order?",
+    "answer": "Use Track Order at the top of the site with your order number and phone number, or call us on 0300-2668588.",
+    "status": "published",
+    "order": 6
   }
 ]

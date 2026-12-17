@@ -1,158 +1,257 @@
 [
   {
-    "id": "cat-refrigerator",
-    "slug": "refrigerator",
-    "name": "Refrigerator",
+    "id": "cat-air-conditioner",
+    "slug": "air-conditioner",
+    "name": "Air Conditioners",
     "group": "main",
-    "icon": "fridge",
-    "order": 0
+    "icon": "ac",
+    "order": 0,
+    "blurb": "Inverter and split ACs from Haier, Gree, Dawlance, PEL, Samsung, TCL and more",
+    "image": "/categories/cat-ac.svg"
   },
   {
-    "id": "cat-freezer",
-    "slug": "freezer",
-    "name": "Freezer",
+    "id": "cat-solar",
+    "slug": "solar",
+    "name": "Solar & Inverters",
     "group": "main",
-    "icon": "freezer",
-    "order": 1
+    "icon": "solar",
+    "order": 1,
+    "blurb": "Tier-1 solar inverter plates, hybrid inverters and lithium batteries",
+    "image": "/categories/cat-solar.svg"
+  },
+  {
+    "id": "cat-fans",
+    "slug": "fans",
+    "name": "AC/DC Fans",
+    "group": "main",
+    "icon": "fan",
+    "order": 2,
+    "blurb": "Energy-saving inverter fans that run on solar, battery or WAPDA",
+    "image": "/categories/cat-fans.svg"
+  },
+  {
+    "id": "cat-refrigerator",
+    "slug": "refrigerator",
+    "name": "Refrigerators",
+    "group": "main",
+    "icon": "fridge",
+    "order": 3,
+    "blurb": "Inverter refrigerators and deep freezers",
+    "image": "/categories/cat-fridge.svg"
   },
   {
     "id": "cat-laundry",
     "slug": "laundry",
-    "name": "Laundry",
+    "name": "Washing Machines",
     "group": "main",
     "icon": "laundry",
-    "order": 2
-  },
-  {
-    "id": "cat-air-conditioner",
-    "slug": "air-conditioner",
-    "name": "Air Conditioner",
-    "group": "main",
-    "icon": "ac",
-    "order": 3,
-    "blurb": "Inverter split ACs built for Pakistan's summers"
-  },
-  {
-    "id": "cat-water-dispenser",
-    "slug": "water-dispenser",
-    "name": "Water Dispenser",
-    "group": "main",
-    "icon": "dispenser",
     "order": 4,
-    "image": "/uploads/catalog/6e94739a-water_despenser-01-02-01_300x_crop_center.png"
+    "blurb": "Automatic, twin-tub and baby washing machines",
+    "image": "/categories/cat-washer.svg"
   },
   {
-    "id": "cat-household",
-    "slug": "household",
-    "name": "Household",
+    "id": "cat-led-tv",
+    "slug": "led-tv",
+    "name": "LED TVs",
     "group": "main",
-    "icon": "household",
-    "order": 5
+    "icon": "tv",
+    "order": 5,
+    "blurb": "Smart, 4K and QLED TVs plus sound bars from Sind TV House",
+    "image": "/categories/cat-tv.svg"
   },
   {
     "id": "cat-kitchen-appliances",
     "slug": "kitchen-appliances",
-    "name": "Kitchen Appliances",
+    "name": "Kitchen",
     "group": "main",
     "icon": "kitchen",
     "order": 6,
-    "blurb": "Cookers, blenders, ovens and everyday kitchen helpers"
+    "blurb": "Microwave ovens, air fryers, blenders and everyday kitchen helpers",
+    "image": "/categories/cat-microwave.svg"
   },
   {
-    "id": "cat-sale",
-    "slug": "sale",
-    "name": "Azadi Sale",
+    "id": "cat-household",
+    "slug": "household",
+    "name": "Home Appliances",
     "group": "main",
-    "icon": "sale",
-    "order": 7
+    "icon": "household",
+    "order": 7,
+    "blurb": "Water dispensers, irons, geysers, heaters and vacuum cleaners"
+  },
+  {
+    "id": "cat-inverter-ac",
+    "slug": "inverter-ac",
+    "name": "Inverter ACs",
+    "group": "sub",
+    "icon": "ac",
+    "order": 8,
+    "parent": "air-conditioner"
+  },
+  {
+    "id": "cat-non-inverter-ac",
+    "slug": "non-inverter-ac",
+    "name": "Non-Inverter ACs",
+    "group": "sub",
+    "icon": "ac",
+    "order": 9,
+    "parent": "air-conditioner"
+  },
+  {
+    "id": "cat-solar-panels",
+    "slug": "solar-panels",
+    "name": "Solar Panels",
+    "group": "sub",
+    "icon": "solar",
+    "order": 10,
+    "parent": "solar",
+    "image": "/categories/cat-solar.svg"
+  },
+  {
+    "id": "cat-solar-inverters",
+    "slug": "solar-inverters",
+    "name": "Inverters & Batteries",
+    "group": "sub",
+    "icon": "inverter",
+    "order": 11,
+    "parent": "solar",
+    "image": "/categories/cat-solar-inverters.svg"
+  },
+  {
+    "id": "cat-ceiling-fans",
+    "slug": "ceiling-fans",
+    "name": "Ceiling Fans",
+    "group": "sub",
+    "icon": "fan",
+    "order": 12,
+    "parent": "fans",
+    "image": "/categories/cat-fans.svg"
+  },
+  {
+    "id": "cat-pedestal-fans",
+    "slug": "pedestal-fans",
+    "name": "Pedestal Fans",
+    "group": "sub",
+    "icon": "fan",
+    "order": 13,
+    "parent": "fans",
+    "image": "/categories/cat-pedestal.svg"
+  },
+  {
+    "id": "cat-bracket-fans",
+    "slug": "bracket-fans",
+    "name": "Bracket Fans",
+    "group": "sub",
+    "icon": "fan",
+    "order": 14,
+    "parent": "fans",
+    "image": "/categories/cat-bracket.svg"
+  },
+  {
+    "id": "cat-freezer",
+    "slug": "freezer",
+    "name": "Deep Freezers",
+    "group": "sub",
+    "icon": "freezer",
+    "order": 15,
+    "parent": "refrigerator"
   },
   {
     "id": "cat-baby-washer",
     "slug": "baby-washer",
-    "name": "Baby Washer",
+    "name": "Baby Washers",
     "group": "sub",
     "icon": "laundry",
-    "order": 8,
+    "order": 16,
     "parent": "laundry",
     "image": "/uploads/catalog/a6c93ff7-baby_washer-01_300x_crop_center.png"
   },
   {
+    "id": "cat-microwave-oven",
+    "slug": "microwave-oven",
+    "name": "Microwave Ovens",
+    "group": "sub",
+    "icon": "oven",
+    "order": 17,
+    "parent": "kitchen-appliances",
+    "image": "/categories/cat-microwave.svg"
+  },
+  {
     "id": "cat-air-fryer",
     "slug": "air-fryer",
-    "name": "Air Fryer",
+    "name": "Air Fryers",
     "group": "sub",
     "icon": "fryer",
-    "order": 9,
+    "order": 18,
     "parent": "kitchen-appliances",
     "image": "/uploads/catalog/6239c4fb-air_fryer-01_300x_crop_center.png"
   },
   {
-    "id": "cat-mini-refrigerator",
-    "slug": "mini-refrigerator",
-    "name": "Mini Refrigerator",
-    "group": "sub",
-    "icon": "fridge",
-    "order": 10,
-    "parent": "refrigerator",
-    "image": "/uploads/catalog/59c27c7e-bed_fridge-01_072b18ad-ce0a-42b4-8568-275d683d6f7d_300x_crop_center.png"
-  },
-  {
     "id": "cat-blender-grinder",
     "slug": "blender-grinder",
-    "name": "Blender & Grinder",
+    "name": "Blenders & Grinders",
     "group": "sub",
     "icon": "blender",
-    "order": 11,
+    "order": 19,
     "parent": "kitchen-appliances",
     "image": "/uploads/catalog/55a42b4f-juicer_blender_300x_crop_center.png"
   },
   {
-    "id": "cat-iron",
-    "slug": "iron",
-    "name": "Iron",
-    "group": "sub",
-    "icon": "iron",
-    "order": 12,
-    "parent": "household",
-    "image": "/uploads/catalog/64c4a197-dry_iron-01_300x_crop_center.png"
-  },
-  {
     "id": "cat-electric-oven",
     "slug": "electric-oven",
-    "name": "Electric Oven",
+    "name": "Electric Ovens",
     "group": "sub",
     "icon": "oven",
-    "order": 13,
+    "order": 20,
     "parent": "kitchen-appliances",
     "image": "/uploads/catalog/a702b0bc-electric_oven-01_300x_crop_center.png"
   },
   {
     "id": "cat-egg-beater",
     "slug": "egg-beater",
-    "name": "Egg Beater",
+    "name": "Egg Beaters",
     "group": "sub",
     "icon": "beater",
-    "order": 14,
+    "order": 21,
     "parent": "kitchen-appliances",
     "image": "/uploads/catalog/e1d30386-eggbeater-01_300x_crop_center.png"
   },
   {
+    "id": "cat-water-dispenser",
+    "slug": "water-dispenser",
+    "name": "Water Dispensers",
+    "group": "sub",
+    "icon": "dispenser",
+    "order": 22,
+    "parent": "household",
+    "image": "/uploads/catalog/6e94739a-water_despenser-01-02-01_300x_crop_center.png"
+  },
+  {
+    "id": "cat-iron",
+    "slug": "iron",
+    "name": "Irons & Steamers",
+    "group": "sub",
+    "icon": "iron",
+    "order": 23,
+    "parent": "household",
+    "image": "/uploads/catalog/64c4a197-dry_iron-01_300x_crop_center.png"
+  },
+  {
     "id": "cat-heater",
     "slug": "heater",
-    "name": "Heater",
+    "name": "Heaters & Geysers",
     "group": "sub",
     "icon": "heater",
-    "order": 15,
+    "order": 24,
     "parent": "household",
     "image": "/uploads/catalog/6314373a-heater-01_300x_crop_center.png"
   },
   {
     "id": "cat-vacuum-cleaner",
     "slug": "vacuum-cleaner",
-    "name": "Vacuum Cleaner",
+    "name": "Vacuum Cleaners",
     "group": "sub",
     "icon": "vacuum",
-    "order": 16,
+    "order": 25,
     "parent": "household",
     "image": "/uploads/catalog/108bbab4-cleaner-01_300x_crop_center.png"
   }

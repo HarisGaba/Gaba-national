@@ -7,7 +7,7 @@ export const absolute = (src: string) => (/^https?:\/\//.test(src) ? src : `${SI
 export function productDescription(p: { seoDescription?: string; description: string | null; title: string }): string {
   if (p.seoDescription) return p.seoDescription;
   const d = (p.description || "").replace(/\s+/g, " ").trim();
-  if (!d) return `Buy ${p.title} at the best price in Pakistan from Gaba National. Official warranty, delivery nationwide.`;
+  if (!d) return `Buy ${p.title} at the best price in Pakistan from Sind Radio House, Regal Market Saddar, Karachi. Genuine product with official warranty.`;
   return d.length > 155 ? `${d.slice(0, 152).replace(/\s+\S*$/, "")}…` : d;
 }
 

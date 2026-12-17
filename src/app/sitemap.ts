@@ -6,11 +6,13 @@ export const revalidate = 3600;
 
 /** /sitemap.xml — every public page, built from the live store data. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, categories, posts, pages] = await Promise.all([store.list("products"), store.list("categories"), store.list("posts"), store.list("pages")]);
+  const [products, categories, posts, pages, settings] = await Promise.all([store.list("products"), store.list("categories"), store.list("posts"), store.list("pages"), store.getSettings()]);
   const now = new Date();
   return [
     { url: absolute("/"), lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: absolute("/shop"), lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    { url: absolute("/brands"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
+    ...settings.brands.map((b) => ({ url: absolute(`/brands/${b.slug}`), lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...categories.map((c) => ({ url: absolute(`/collections/${c.slug}`), lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
     ...products
       .filter((p) => p.status !== "draft")

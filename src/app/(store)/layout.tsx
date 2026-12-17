@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { QuickViewModal } from "@/components/product/QuickViewModal";
 import { Tracking } from "@/components/layout/Tracking";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
 // Sale-day friendly: pages are cached and re-rendered at most once a minute.
 // Admin saves (and products selling out) refresh the cache immediately via revalidatePath.
@@ -20,6 +21,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
     handle: p.handle,
     title: p.title,
     model: p.model,
+    brand: p.vendor,
     price: p.price,
     image: p.images[0]?.src ?? null,
     categoryNames: p.categories.map((c) => names[c]).filter(Boolean),
@@ -31,10 +33,19 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       phone={settings.contact.phones[0]}
     >
       <AnnouncementBar messages={settings.announcements} phone={settings.contact.phones[0]} email={settings.contact.email} />
-      <Header brandName={settings.brand.name} logo={settings.brand.logo} phone={settings.contact.phones[0]} nav={nav} searchIndex={searchIndex} />
+      <Header
+        brandName={settings.brand.name}
+        logo={settings.brand.logo}
+        phone={settings.contact.phones[0]}
+        whatsapp={settings.contact.whatsapp}
+        nav={nav}
+        brands={settings.brands}
+        searchIndex={searchIndex}
+      />
       <main className="min-h-[50vh]">{children}</main>
       <Footer settings={settings} categories={main} />
       <CartDrawer />
+      {settings.contact.whatsapp && <WhatsAppButton number={settings.contact.whatsapp} brandName={settings.brand.name} />}
       <QuickViewModal />
       <Tracking pixelId={settings.tracking?.facebookPixelId} />
     </StoreProvider>

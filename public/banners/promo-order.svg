@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient>
+<linearGradient id="bgBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a4a"/><stop offset=".6" stop-color="#1f3c99"/><stop offset="1" stop-color="#3b9be3"/></linearGradient>
+<linearGradient id="bgLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe8fb"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff6c4"/><stop offset=".35" stop-color="#ffd84d" stop-opacity=".9"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".12"/></pattern></defs><rect width="1600" height="400" fill="url(#bgBlue)"/><rect width="1600" height="400" fill="url(#dots)"/>
+<circle cx="1450" cy="60" r="260" fill="url(#glow)"/>
+<text x="120" y="130" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#ffd84d" text-anchor="start" letter-spacing="4" opacity="1"  >YOUR ORDER, WE SERVE</text>
+<text x="120" y="215" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="64" font-weight="900" fill="#fff" text-anchor="start" letter-spacing="0" opacity="1"  >Need any electronic item?</text>
+<text x="122" y="270" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="26" font-weight="600" fill="#dbe6ff" text-anchor="start" letter-spacing="0" opacity="1"  >Call or WhatsApp. We'll get the best price and deliver it to your door.</text>
+<rect x="1040" y="120" width="440" height="160" rx="28" fill="#fff"/>
+<text x="1260" y="180" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#46506b" text-anchor="middle" letter-spacing="3" opacity="1"  >CALL / WHATSAPP</text>
+<text x="1260" y="245" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="54" font-weight="900" fill="#1f3c99" text-anchor="middle" letter-spacing="0" opacity="1"  >0300-2668588</text></svg>

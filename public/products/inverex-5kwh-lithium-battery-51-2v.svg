@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs>
+<ellipse cx="500" cy="860" rx="300" ry="24" fill="url(#shadow)"/>
+<rect x="230" y="230" width="540" height="590" rx="38" fill="url(#white)" stroke="#d3d9e6" stroke-width="3"/>
+<rect x="230" y="230" width="540" height="80" rx="38" fill="#0b1a4a"/><rect x="230" y="270" width="540" height="40" fill="#0b1a4a"/>
+<text x="500" y="286" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#fff" text-anchor="middle" letter-spacing="0" opacity="1"  >Inverex</text>
+<rect x="300" y="370" width="400" height="200" rx="20" fill="#eef3fd" stroke="#0a7f4f" stroke-width="5"/>
+<rect x="700" y="435" width="20" height="70" rx="6" fill="#0a7f4f"/>
+<rect x="322" y="392" width="78" height="156" rx="10" fill="#22c55e"/><rect x="415" y="392" width="78" height="156" rx="10" fill="#22c55e"/><rect x="508" y="392" width="78" height="156" rx="10" fill="#22c55e"/><rect x="601" y="392" width="78" height="156" rx="10" fill="#bfe8cd"/>
+<text x="500" y="650" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#0b1a4a" text-anchor="middle" letter-spacing="0" opacity="1"  >LiFePO4 · 51.2V</text>
+<text x="500" y="720" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="52" font-weight="900" fill="#0a7f4f" text-anchor="middle" letter-spacing="0" opacity="1"  >5 kWh</text></svg>

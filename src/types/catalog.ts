@@ -1,5 +1,5 @@
 /**
- * Content model for the Gaba National storefront.
+ * Content model for the Sind Radio House storefront.
  * Every entity is stored by the ContentStore (src/lib/store) and edited in /admin.
  * The JSON files in /data are the default backing store.
  */
@@ -7,6 +7,7 @@
 export const CATEGORY_ICONS = [
   "fridge", "freezer", "laundry", "ac", "dispenser", "household", "kitchen", "fryer",
   "blender", "iron", "oven", "beater", "heater", "vacuum", "cooker", "sale",
+  "solar", "fan", "inverter", "battery", "tv", "plug",
 ] as const;
 export type CategoryIcon = (typeof CATEGORY_ICONS)[number];
 
@@ -150,6 +151,19 @@ export interface FooterColumn {
   links: LinkItem[];
 }
 
+/** A brand the shop sells (shown in the homepage "Top brands" strip and at /brands/<slug>). */
+export interface BrandInfo {
+  slug: string;
+  /** Matches Product.vendor (case-insensitive) */
+  name: string;
+  /** Optional uploaded logo; without one the name is shown as a styled wordmark */
+  logo?: string;
+  /** Wordmark colour */
+  color: string;
+  /** Short line shown on the brand page, e.g. "Inverter ACs, LED TVs, refrigerators" */
+  tagline?: string;
+}
+
 export interface SiteSettings {
   brand: {
     name: string;
@@ -175,6 +189,8 @@ export interface SiteSettings {
     paymentBadges: string[];
   };
   newsletter: { title: string; text: string };
+  /** Brands sold in the shop, in display order */
+  brands: BrandInfo[];
   /** Tall banner shown beside Featured Products on the homepage */
   featureBanner?: { image: string; href: string; alt: string };
   seo: { title: string; description: string };
@@ -354,7 +370,7 @@ export interface Shipment {
 
 export const SECTION_TYPES = [
   // home & shared
-  "hero", "usps", "category_cards", "category_strip", "products", "banner", "reviews", "community", "rich_text", "guides", "faqs", "newsletter",
+  "hero", "usps", "category_cards", "category_strip", "products", "banner", "reviews", "community", "rich_text", "guides", "faqs", "newsletter", "brands",
   // any page
   "page_hero", "content", "image_text",
   // product template

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
+import { IMAGE_SIZES, readImageSize, sizeWarning, type ImageSizeKey } from "@/lib/image-sizes";
 
 /* ------------------------------------------------------------------ */
 /* API helper                                                          */
@@ -27,7 +28,7 @@ export async function api<T = unknown>(method: "GET" | "POST" | "PUT" | "PATCH" 
 /* Toasts + confirm dialog                                             */
 /* ------------------------------------------------------------------ */
 
-type Toast = { id: number; kind: "success" | "error"; message: string };
+type Toast = { id: number; kind: "success" | "error" | "warning"; message: string };
 type ConfirmState = { title: string; message: string; confirmLabel: string; resolve: (ok: boolean) => void } | null;
 
 const AdminUiContext = createContext<{
@@ -43,7 +44,7 @@ export function AdminUiProvider({ children }: { children: React.ReactNode }) {
   const toast = useCallback((kind: Toast["kind"], message: string) => {
     const id = Date.now() + Math.random();
     setToasts((t) => [...t, { id, kind, message }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), kind === "error" ? 6000 : 3000);
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), kind === "success" ? 3000 : 8000);
   }, []);
 
   const confirm = useCallback(
@@ -79,7 +80,7 @@ export function AdminUiProvider({ children }: { children: React.ReactNode }) {
             key={t.id}
             className={cn(
               "pointer-events-auto flex animate-fade-in items-start gap-2.5 rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg",
-              t.kind === "success" ? "bg-emerald-600" : "bg-red-600",
+              t.kind === "success" ? "bg-emerald-600" : t.kind === "warning" ? "bg-amber-600" : "bg-red-600",
             )}
             role={t.kind === "error" ? "alert" : "status"}
           >
@@ -257,17 +258,35 @@ export async function uploadImage(file: File): Promise<string> {
   return data.url as string;
 }
 
-export function ImageField({ label, value, onChange, hint, aspect = "aspect-video" }: { label: string; value: string | undefined; onChange: (v: string) => void; hint?: string; aspect?: string }) {
+export function ImageField({
+  label,
+  value,
+  onChange,
+  hint,
+  aspect,
+  size,
+}: {
+  label: string;
+  value: string | undefined;
+  onChange: (v: string) => void;
+  hint?: string;
+  aspect?: string;
+  /** Recommended size for this slot (see src/lib/image-sizes.ts) */
+  size?: ImageSizeKey;
+}) {
   const { toast } = useAdminUi();
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const spec = size ? IMAGE_SIZES[size] : null;
 
   async function onFile(file: File | undefined) {
     if (!file) return;
     setBusy(true);
     try {
+      const warning = spec ? sizeWarning(spec, await readImageSize(file)) : null;
       onChange(await uploadImage(file));
-      toast("success", "Image uploaded");
+      if (warning) toast("warning", `Uploaded. ${warning}`);
+      else toast("success", "Image uploaded");
     } catch (e) {
       toast("error", (e as Error).message);
     } finally {
@@ -280,11 +299,14 @@ export function ImageField({ label, value, onChange, hint, aspect = "aspect-vide
     <div>
       <span className="field-label">{label}</span>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <div className={cn("grid w-full shrink-0 place-items-center overflow-hidden rounded-md border border-dashed border-line bg-surface sm:w-44", aspect)}>
+        <div className={cn("grid w-full shrink-0 place-items-center overflow-hidden rounded-md border border-dashed border-line bg-surface sm:w-44", aspect ?? spec?.aspect ?? "aspect-video")}>
           {value ? (
             <img src={value} alt="" className="h-full w-full object-contain" />
           ) : (
-            <Icon name="image" size={28} className="text-muted" />
+            <span className="flex flex-col items-center gap-1 text-muted">
+              <Icon name="image" size={26} />
+              {spec && <span className="text-[11px] font-semibold">{spec.w} × {spec.h}</span>}
+            </span>
           )}
         </div>
         <div className="flex-1 space-y-2">
@@ -299,11 +321,24 @@ export function ImageField({ label, value, onChange, hint, aspect = "aspect-vide
               </button>
             )}
           </div>
+          {spec && <ImageSizeNote spec={spec} />}
           {hint && <p className="field-hint">{hint}</p>}
           <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
         </div>
       </div>
     </div>
+  );
+}
+
+/** "Recommended size" note under an upload button. */
+export function ImageSizeNote({ spec }: { spec: (typeof IMAGE_SIZES)[ImageSizeKey] }) {
+  return (
+    <p className="flex items-start gap-1.5 rounded-md bg-brand-soft px-2.5 py-1.5 text-xs text-brand-dark">
+      <Icon name="image" size={14} className="mt-px shrink-0" />
+      <span>
+        <strong>Recommended size: {spec.w} × {spec.h} px.</strong> {spec.hint}
+      </span>
+    </p>
   );
 }
 

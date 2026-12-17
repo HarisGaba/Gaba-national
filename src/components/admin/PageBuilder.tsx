@@ -33,6 +33,8 @@ function defaultConfig(type: SectionType, categories: Category[]): PageSection["
   switch (type) {
     case "products":
       return { source: "bestSeller", layout: "rail", limit: 12, viewAllHref: "" };
+    case "brands":
+      return { limit: 12 };
     case "guides":
     case "related_posts":
       return { limit: 3 };
@@ -356,7 +358,7 @@ function SectionForm({ page, draft, set, categories }: { page: PageKey; draft: P
       {t === "page_hero" && (
         <>
           <TextInput label="Subtitle" value={c.text} onChange={(v) => setC({ text: v })} />
-          <ImageField label="Background image (optional)" value={c.image} onChange={(v) => setC({ image: v })} aspect="aspect-[16/5]" hint="Wide image; text is shown on top with a dark overlay." />
+          <ImageField label="Background image (optional)" value={c.image} onChange={(v) => setC({ image: v })} size="pageHero" />
         </>
       )}
 
@@ -375,7 +377,7 @@ function SectionForm({ page, draft, set, categories }: { page: PageKey; draft: P
             <Select label="Layout" value={c.layout ?? "grid"} onChange={(layout) => setC({ layout })} options={Object.entries(LAYOUT_LABEL).map(([value, label]) => ({ value: value as keyof typeof LAYOUT_LABEL, label }))} />
             <TextInput label="Max products" type="number" min={1} max={48} value={c.limit ?? 10} onChange={(v) => setC({ limit: Number(v) })} />
           </div>
-          <TextInput label='"View all" link' value={c.viewAllHref} onChange={(v) => setC({ viewAllHref: v })} placeholder="/collections/kitchen-appliances" hint="Leave empty to hide the link." />
+          <TextInput label='"View all" link' value={c.viewAllHref} onChange={(v) => setC({ viewAllHref: v })} placeholder="/collections/solar-panels" hint="Leave empty to hide the link." />
           <Toggle label="Show the feature banner beside the products" hint="Uses the banner set in Hero & Promo Bar." checked={Boolean(c.showBanner)} onChange={(v) => setC({ showBanner: v })} />
         </>
       )}
@@ -383,8 +385,8 @@ function SectionForm({ page, draft, set, categories }: { page: PageKey; draft: P
       {(t === "banner" || t === "product_banner") && (
         <>
           {t === "product_banner" && <p className="rounded-md bg-surface px-3 py-2 text-xs text-ink-soft">Shown on every product page. A product with its own banner (Products → Page overrides) shows that one instead.</p>}
-          <ImageField label="Banner image" value={c.image} onChange={(v) => setC({ image: v })} hint="Wide image, e.g. 1280 × 300 px." aspect="aspect-[16/4]" />
-          <ImageField label="Mobile image (optional)" value={c.mobileImage} onChange={(v) => setC({ mobileImage: v })} aspect="aspect-[3/2]" />
+          <ImageField label="Banner image" value={c.image} onChange={(v) => setC({ image: v })} size="promoBanner" />
+          <ImageField label="Mobile image (optional)" value={c.mobileImage} onChange={(v) => setC({ mobileImage: v })} size="promoBannerMobile" />
           <div className="grid gap-4 sm:grid-cols-2">
             <TextInput label="Link" value={c.href} onChange={(v) => setC({ href: v })} placeholder="/collections/sale" />
             <TextInput label="Alt text" value={c.alt} onChange={(v) => setC({ alt: v })} />
@@ -435,7 +437,7 @@ function SectionForm({ page, draft, set, categories }: { page: PageKey; draft: P
 
       {t === "image_text" && (
         <>
-          <ImageField label="Image" value={c.image} onChange={(v) => setC({ image: v })} aspect="aspect-[4/3]" />
+          <ImageField label="Image" value={c.image} onChange={(v) => setC({ image: v })} size="imageText" />
           <TextInput label="Image alt text" value={c.alt} onChange={(v) => setC({ alt: v })} />
           <Select label="Image position" value={c.imageSide ?? "left"} onChange={(imageSide) => setC({ imageSide })} options={[{ value: "left", label: "Image on the left" }, { value: "right", label: "Image on the right" }]} />
           <BlocksEditor label="Text" blocks={c.blocks ?? []} onChange={(blocks) => setC({ blocks })} />

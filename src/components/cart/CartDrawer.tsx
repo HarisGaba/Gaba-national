@@ -43,7 +43,7 @@ export function CartDrawer() {
                     {l.image ? (
                       <img src={l.image} alt="" className="h-full w-full object-contain" />
                     ) : (
-                      <span className="px-1 text-center font-display text-[10px] font-bold leading-tight text-ink-soft">{l.model || "GNE"}</span>
+                      <span className="px-1 text-center font-display text-[10px] font-bold leading-tight text-ink-soft">{l.model || "SRH"}</span>
                     )}
                   </Link>
                   <div className="min-w-0 flex-1">

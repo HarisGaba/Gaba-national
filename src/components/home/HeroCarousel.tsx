@@ -68,15 +68,6 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 </div>
               </div>
             )}
-            {!s.showText && s.ctaLabel && (
-              <Link
-                href={s.ctaHref}
-                tabIndex={-1}
-                className="absolute bottom-4 left-4 hidden items-center gap-1.5 rounded-full bg-ink/90 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white backdrop-blur transition hover:bg-brand sm:inline-flex lg:bottom-8 lg:left-[4%]"
-              >
-                {s.ctaLabel} <Icon name="arrow" size={14} />
-              </Link>
-            )}
           </div>
         ))}
       </div>

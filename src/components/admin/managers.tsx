@@ -21,9 +21,9 @@ const heroConfig: CrudConfig<HeroSlide> = {
   summary: (s) => ({ title: s.title || s.ctaLabel, subtitle: `${s.ctaLabel ? `${s.ctaLabel} → ` : ""}${s.ctaHref}`, image: s.imageDesktop }),
   Form: ({ draft, set }) => (
     <>
-      <ImageField label="Desktop banner" value={draft.imageDesktop} onChange={(v) => set({ imageDesktop: v })} hint="Recommended 1280 × 400 px (16:5)." aspect="aspect-[16/5]" />
-      <ImageField label="Mobile banner (optional)" value={draft.imageMobile} onChange={(v) => set({ imageMobile: v })} hint="Recommended 450 × 300 px. Falls back to the desktop image." aspect="aspect-[3/2]" />
-      <TextInput label="Headline" value={draft.title} onChange={(v) => set({ title: v })} placeholder="e.g. Infrared Cooker GN-146" />
+      <ImageField label="Desktop banner" value={draft.imageDesktop} onChange={(v) => set({ imageDesktop: v })} size="heroDesktop" />
+      <ImageField label="Mobile banner (optional)" value={draft.imageMobile} onChange={(v) => set({ imageMobile: v })} size="heroMobile" />
+      <TextInput label="Headline" value={draft.title} onChange={(v) => set({ title: v })} placeholder="e.g. Solar Panels at Best Prices" />
       <TextArea label="Subtext" rows={2} value={draft.subtitle} onChange={(v) => set({ subtitle: v })} />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextInput label="Button label" value={draft.ctaLabel} onChange={(v) => set({ ctaLabel: v })} />
@@ -66,7 +66,7 @@ export function HeroAdmin({ slides, settings }: { slides: HeroSlide[]; settings:
         }
       >
         <StringList label="Announcement messages" values={announcements} onChange={setAnnouncements} placeholder="e.g. Same-day delivery in Karachi" />
-        <ImageField label="Feature banner image" value={banner.image} onChange={(v) => setBanner({ ...banner, image: v })} hint="Portrait image, about 725 × 800 px. Leave empty to hide." aspect="aspect-[725/800]" />
+        <ImageField label="Feature banner image" value={banner.image} onChange={(v) => setBanner({ ...banner, image: v })} size="featureBanner" hint="Leave empty to hide." />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="Banner link" value={banner.href} onChange={(v) => setBanner({ ...banner, href: v })} />
           <TextInput label="Banner alt text" value={banner.alt} onChange={(v) => setBanner({ ...banner, alt: v })} />
@@ -132,7 +132,7 @@ export function CategoriesAdmin({ categories }: { categories: Category[] }) {
               ))}
             </div>
           </div>
-          <ImageField label="Category image" value={draft.image} onChange={(v) => set({ image: v })} hint="Square image shown in the category strip. Optional: the icon is used without one." aspect="aspect-square" />
+          <ImageField label="Category image" value={draft.image} onChange={(v) => set({ image: v })} size="category" />
           <TextInput label="Short description" value={draft.blurb} onChange={(v) => set({ blurb: v })} />
         </>
       ),
@@ -158,7 +158,7 @@ const postConfig: CrudConfig<Post> = {
       <TextInput label="Title" value={draft.title} onChange={(v) => set({ title: v, ...(draft.id ? {} : { slug: slugify(v) }) })} required />
       <TextInput label="URL slug" value={draft.slug} onChange={(v) => set({ slug: v })} hint={`/blog/${draft.slug || "…"}`} />
       <TextArea label="Excerpt" rows={2} value={draft.excerpt} onChange={(v) => set({ excerpt: v })} hint="One or two sentences for the card." />
-      <ImageField label="Cover image" value={draft.cover} onChange={(v) => set({ cover: v })} />
+      <ImageField label="Cover image" value={draft.cover} onChange={(v) => set({ cover: v })} size="blogCover" />
       <TextArea
         label="Article body"
         rows={12}
@@ -230,7 +230,7 @@ const reviewConfig: CrudConfig<Testimonial> = {
       </div>
       <TextArea label="Review" rows={4} value={draft.quote} onChange={(v) => set({ quote: v })} />
       <Select label="Rating" value={String(draft.rating)} onChange={(v) => set({ rating: Number(v) })} options={[5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${"★".repeat(n)} (${n})` }))} />
-      <ImageField label="Customer photo (optional)" value={draft.image} onChange={(v) => set({ image: v })} hint="Portrait photo of the customer with their appliance. Shown as a community tile." aspect="aspect-[3/4]" />
+      <ImageField label="Customer photo (optional)" value={draft.image} onChange={(v) => set({ image: v })} size="customerPhoto" hint="Shown as a community tile." />
       <TextInput label="Video link (optional)" value={draft.videoUrl} onChange={(v) => set({ videoUrl: v })} placeholder="https://www.youtube.com/…" hint="Adds a play button that opens this video." />
       <TextInput label="Product handle (optional)" value={draft.productHandle} onChange={(v) => set({ productHandle: v })} placeholder="3-in-1-blender-grinder-price-pakistan" />
       <Select label="Status" value={draft.status} onChange={(v) => set({ status: v })} options={[{ value: "published", label: "Published" }, { value: "draft", label: "Draft" }]} />

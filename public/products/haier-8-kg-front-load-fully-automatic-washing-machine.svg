@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs>
+<ellipse cx="500" cy="905" rx="300" ry="24" fill="url(#shadow)"/>
+<rect x="220" y="140" width="560" height="740" rx="40" fill="url(#white)" stroke="#d0d7e4" stroke-width="3"/>
+<rect x="220" y="140" width="560" height="140" rx="40" fill="#eef2f8"/><rect x="220" y="240" width="560" height="40" fill="#eef2f8"/>
+<text x="270" y="225" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="36" font-weight="900" fill="#005aab" text-anchor="start" letter-spacing="0" opacity="1"  >Haier</text>
+<rect x="560" y="185" width="110" height="46" rx="10" fill="#0b1a4a"/><text x="615" y="217" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#5fd4ff" text-anchor="middle" letter-spacing="0" opacity="1"  >1:25</text>
+<circle cx="715" cy="208" r="26" fill="url(#steel)" stroke="#b9c1ce" stroke-width="3"/>
+<circle cx="500" cy="560" r="230" fill="#dfe5ef" stroke="#b9c1ce" stroke-width="6"/>
+<circle cx="500" cy="560" r="185" fill="url(#glass)" stroke="#0b1a4a" stroke-width="10"/>
+<path d="M380 470 a150 150 0 0 1 120 -75" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".6"/></svg>

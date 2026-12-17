@@ -78,10 +78,10 @@ export function AdminShell({ children, brandName, user, pendingOrders }: { child
 
   return (
     <AdminUiProvider>
-      <div className="min-h-screen bg-[#f4f5f7] lg:pl-64">
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#18181b] lg:flex">
+      <div className="min-h-screen bg-surface lg:pl-64">
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-navy lg:flex">
           <div className="flex h-16 items-center gap-2 border-b border-white/10 px-5">
-            <span className="rounded bg-brand px-1.5 py-0.5 font-display text-sm font-black text-white">GNE</span>
+            <span className="rounded-md bg-white px-1.5 py-0.5 font-display text-sm font-black text-brand">SRH</span>
             <span className="font-semibold text-white">{brandName} Admin</span>
           </div>
           {nav}
@@ -96,7 +96,7 @@ export function AdminShell({ children, brandName, user, pendingOrders }: { child
         {open && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-            <aside className="absolute inset-y-0 left-0 flex w-64 flex-col bg-[#18181b]">
+            <aside className="absolute inset-y-0 left-0 flex w-64 flex-col bg-navy">
               <div className="flex h-14 items-center justify-between border-b border-white/10 px-4 text-white">
                 <span className="font-semibold">Menu</span>
                 <button onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-9 w-9 place-items-center">

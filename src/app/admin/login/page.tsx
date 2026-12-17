@@ -11,11 +11,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const safeNext = next && next.startsWith("/admin") && !next.startsWith("//") ? next : "";
   const configured = hasSessionSecret() && (await loginAvailable());
   return (
-    <div className="grid min-h-screen place-items-center bg-[#18181b] p-4">
+    <div className="grid min-h-screen place-items-center bg-navy bg-[radial-gradient(800px_500px_at_80%_0%,rgba(59,155,227,0.35),transparent_60%)] p-4">
       <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
         <div className="mb-6 text-center">
-          <span className="inline-block rounded bg-brand px-2 py-1 font-display text-lg font-black text-white">GNE</span>
-          <h1 className="mt-3 text-xl font-bold">Gaba National Admin</h1>
+          <img src="/brand/srh-logo.svg" alt="Sind Radio House" className="mx-auto h-14 w-auto" />
+          <h1 className="mt-4 text-xl font-bold">Store Admin</h1>
           <p className="mt-1 text-sm text-muted">Sign in to manage the storefront</p>
         </div>
         {configured ? (

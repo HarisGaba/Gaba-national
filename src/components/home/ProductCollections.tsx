@@ -30,7 +30,7 @@ export function ProductGrid({ products, columns = 6 }: { products: Product[]; co
   );
 }
 
-/** Anex-style carousel row: swipeable on touch, prev/next + "View all" centered underneath. */
+/** Carousel row: swipeable on touch, prev/next + "View all" centered underneath. */
 export function ProductRail({ products, viewAllHref }: { products: Product[]; viewAllHref?: string }) {
   const ref = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });

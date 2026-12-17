@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs>
+<ellipse cx="500" cy="945" rx="260" ry="24" fill="url(#shadow)"/>
+<rect x="300" y="60" width="400" height="870" rx="34" fill="url(#steel)" stroke="#aeb7c6" stroke-width="3"/>
+<line x1="300" y1="370" x2="700" y2="370" stroke="#8d97a8" stroke-width="6"/>
+<rect x="640" y="150" width="16" height="170" rx="8" fill="#8d97a8"/>
+<rect x="640" y="420" width="16" height="260" rx="8" fill="#8d97a8"/>
+<path d="M330 80 L470 80 L330 330Z" fill="#fff" opacity=".18"/>
+<text x="470" y="270" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#005aab" text-anchor="middle" letter-spacing="0" opacity="1"  >Haier</text>
+<rect x="345" y="780" width="160" height="46" rx="23" fill="#1f3c99"/><text x="425" y="811" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="1" opacity="1"  >INVERTER</text></svg>

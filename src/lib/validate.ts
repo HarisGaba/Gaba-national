@@ -121,7 +121,7 @@ export function normalizeProduct(input: unknown, existing?: Product | null): Pro
     handle,
     title,
     model: str(r.model, 80) || extractModel(title),
-    vendor: str(r.vendor, 120) || "Gaba National",
+    vendor: str(r.vendor, 120) || "Sind Radio House",
     productType: str(r.productType, 120) || null,
     categories: strList(r.categories),
     price: shownPrice,
@@ -238,7 +238,7 @@ export function normalizeSettings(input: unknown): SiteSettings {
       shortName: str(brand.shortName, 20),
       tagline: str(brand.tagline, 200),
       logo: safeUrl(str(brand.logo, 1000)),
-      primaryColor: HEX.test(color) ? color : "#ec2422",
+      primaryColor: HEX.test(color) ? color : "#1f3c99",
     },
     announcements: strList(r.announcements).slice(0, 10),
     usps: arr(r.usps)
@@ -270,6 +270,22 @@ export function normalizeSettings(input: unknown): SiteSettings {
       paymentBadges: strList(footer.paymentBadges).slice(0, 8),
     },
     newsletter: { title: str(newsletter.title, 100), text: str(newsletter.text, 300) },
+    brands: arr(r.brands)
+      .map((b) => {
+        const o = obj(b);
+        const name = str(o.name, 60);
+        const hex = str(o.color, 9);
+        return {
+          slug: slugify(str(o.slug, 60) || name),
+          name,
+          logo: optStr(safeUrl(str(o.logo, 1000))),
+          color: HEX.test(hex) ? hex : "#1f3c99",
+          tagline: optStr(o.tagline, 160),
+        };
+      })
+      .filter((b) => b.name && b.slug)
+      .filter((b, i, all) => all.findIndex((x) => x.slug === b.slug) === i)
+      .slice(0, 40),
     featureBanner: safeUrl(str(obj(r.featureBanner).image, 1000))
       ? {
           image: safeUrl(str(obj(r.featureBanner).image, 1000)),
@@ -298,7 +314,7 @@ const PAYMENT_LABELS = { cod: "Cash on Delivery", bank_transfer: "Bank Transfer"
 export function normalizeCheckout(input: unknown): CheckoutSettings {
   const r = obj(input);
   const payments = obj(r.payments);
-  const prefix = str(r.orderPrefix, 8).toUpperCase().replace(/[^A-Z0-9]/g, "") || "GN";
+  const prefix = str(r.orderPrefix, 8).toUpperCase().replace(/[^A-Z0-9]/g, "") || "SRH";
   const freeOver = money(r.freeShippingOver, "Free delivery threshold", false);
   const result: CheckoutSettings = {
     orderPrefix: prefix,
@@ -347,6 +363,7 @@ export function normalizeSection(input: unknown, existing?: PageSection | null):
     config.showBanner = bool(c.showBanner);
     config.viewAllHref = safeHref(str(c.viewAllHref, 300));
   }
+  if (type === "brands") config.limit = Math.min(40, Math.max(1, int(c.limit, 12)));
   if (type === "guides") config.limit = Math.min(12, Math.max(1, int(c.limit, 3)));
   if (type === "category_cards") {
     config.categorySlugs = strList(c.categorySlugs).slice(0, 12);

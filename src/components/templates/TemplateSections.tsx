@@ -5,6 +5,7 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { CategoryCards, CategoryStrip, categoryImage, CommunityStrip, PostGrid, ReviewsStrip, RichTextSection, SectionHeader, UspStrip } from "@/components/home/Sections";
 import { ProductGrid, ProductRail, TabbedProducts } from "@/components/home/ProductCollections";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
+import { BrandsStrip } from "@/components/home/Brands";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PurchasePanel } from "@/components/product/PurchasePanel";
@@ -15,7 +16,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Markdown } from "@/components/ui/Markdown";
 import { ContentBlocks } from "./ContentBlocks";
 import { ContactForm } from "./ContactForm";
-import { cn } from "@/lib/utils";
+import { cn, waLink } from "@/lib/utils";
 
 /**
  * One renderer for every page built in /admin → Page Builder.
@@ -96,15 +97,21 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       ) : null;
     case "newsletter":
       return <Newsletter title={settings.newsletter.title} text={settings.newsletter.text} />;
+    case "brands":
+      return <BrandsStrip title={s.title} subtitle={s.subtitle} brands={settings.brands.slice(0, c.limit ?? 12)} products={products} />;
 
     /* ---------- any page ---------- */
     case "page_hero":
       return (
-        <section className={cn("relative overflow-hidden", c.image ? "bg-ink text-white" : "border-b border-line bg-gradient-to-r from-surface to-white")}>
-          {c.image && <img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
+        <section className={cn("relative overflow-hidden", c.image ? "bg-navy text-white" : "bg-gradient-to-br from-navy via-brand-dark to-brand text-white")}>
+          {c.image ? (
+            <img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+          ) : (
+            <span className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky/25 blur-3xl" aria-hidden="true" />
+          )}
           <div className="container-page relative py-12 sm:py-16">
             <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{s.title}</h1>
-            {c.text && <p className={cn("mt-3 max-w-2xl text-base sm:text-lg", c.image ? "text-white/85" : "text-ink-soft")}>{c.text}</p>}
+            {c.text && <p className="mt-3 max-w-2xl text-base text-white/85 sm:text-lg">{c.text}</p>}
           </div>
         </section>
       );
@@ -137,7 +144,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       const items = c.items?.length ? c.items : settings.usps.slice(0, 4).map((u, i) => ({ icon: USP_ICONS[i % USP_ICONS.length], title: u.title, text: u.text }));
       return items.length ? (
         <section className="container-page pt-8">
-          <ul className="grid gap-3 rounded-xl bg-surface p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-3 rounded-2xl border border-line bg-surface p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
             {items.map((u) => (
               <li key={u.title} className="flex items-start gap-2.5">
                 <Icon name={u.icon} size={18} className="mt-0.5 shrink-0 text-brand" />
@@ -155,7 +162,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       const text = ctx.product?.overrides?.warrantyText || c.text;
       return text ? (
         <section className="container-page pt-6">
-          <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          <div className="flex items-start gap-3 rounded-xl border border-brand/15 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
             <Icon name="shield" size={20} className="mt-0.5 shrink-0" />
             <span>
               <strong className="block">{s.title || "Official warranty"}</strong>
@@ -224,11 +231,11 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       const parent = cat.parent ? categories.find((x) => x.slug === cat.parent) : undefined;
       const children = categories.filter((x) => x.parent === cat.slug);
       return (
-        <div className="border-b border-line bg-gradient-to-r from-surface to-white">
-          <div className="container-page flex items-center gap-6 py-8">
+        <div className="border-b border-line bg-surface bg-brand-wash">
+          <div className="container-page flex items-center gap-6 py-8 sm:py-10">
             <div className="min-w-0 flex-1">
               <Breadcrumbs items={[...(parent ? [{ label: parent.name, href: `/collections/${parent.slug}` }] : []), { label: cat.name }]} />
-              <h1 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-wide sm:text-4xl">{cat.name}</h1>
+              <h1 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-4xl">{cat.name}</h1>
               {cat.blurb && <p className="mt-2 max-w-xl text-sm text-ink-soft">{cat.blurb}</p>}
               {children.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -241,7 +248,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
               )}
             </div>
             {c.showImage !== false && (
-              <span className="hidden h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-2xl border border-line bg-white sm:grid">
+              <span className="hidden h-32 w-32 shrink-0 place-items-center overflow-hidden rounded-2xl border border-line bg-white shadow-sm sm:grid">
                 {cat.image ? <img src={cat.image} alt="" className="h-full w-full object-contain p-2" /> : <Icon name={cat.icon} size={56} strokeWidth={1.2} className="text-brand" />}
               </span>
             )}
@@ -262,7 +269,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
               products={items}
               tabs={children.map((x) => ({ slug: x.slug, name: x.name, family: categoryFamily(x.slug, categories) }))}
               categoryNames={Object.fromEntries(categories.map((x) => [x.slug, x.name]))}
-              initial={{ q: sp.q, category: sp.category, sort: sp.sort ?? c.sort }}
+              initial={{ q: sp.q, category: sp.category, sort: sp.sort ?? c.sort, brand: sp.brand }}
             />
           ) : (
             <div className="rounded-xl border border-dashed border-line py-16 text-center">
@@ -311,7 +318,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
               <div className="card p-5">
                 <Icon name="whatsapp" size={22} className="text-brand" />
                 <h3 className="mt-3 font-bold">WhatsApp</h3>
-                <a href={`https://wa.me/${ct.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-brand">
+                <a href={waLink(ct.whatsapp)} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-brand">
                   {ct.whatsapp}
                 </a>
               </div>
@@ -319,7 +326,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
             {ct.address && (
               <div className="card p-5">
                 <Icon name="pin" size={22} className="text-brand" />
-                <h3 className="mt-3 font-bold">Head office</h3>
+                <h3 className="mt-3 font-bold">Visit our shop</h3>
                 <p className="text-sm text-ink-soft">{ct.address}</p>
               </div>
             )}
@@ -439,13 +446,16 @@ function ProductMain({ product, buyBoxLeft }: { product: Product; buyBoxLeft: bo
           <ProductGallery product={product} />
         </div>
         <div className="min-w-0">
-          {product.model && <p className="inline-flex rounded bg-ink px-2 py-1 font-display text-xs font-bold tracking-widest text-white">MODEL {product.model}</p>}
+          <div className="flex flex-wrap items-center gap-2">
+            {product.vendor && <span className="inline-flex rounded-md bg-brand-soft px-2 py-1 font-display text-xs font-bold uppercase tracking-widest text-brand">{product.vendor}</span>}
+            {product.model && <p className="inline-flex rounded-md bg-navy px-2 py-1 font-display text-xs font-bold tracking-widest text-white">MODEL {product.model}</p>}
+          </div>
           <h1 className="mt-3 font-display text-2xl font-bold leading-tight sm:text-3xl">{product.title}</h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
             <span className={product.available ? "text-green-700" : "text-muted"}>● {product.available ? "In stock" : "Out of stock"}</span>
             {product.overrides?.badge && <span className="rounded bg-brand px-2 py-0.5 text-white">{product.overrides.badge}</span>}
             {product.flags.bestSeller && <span className="rounded bg-brand/10 px-2 py-0.5 text-brand">Best Seller</span>}
-            {product.flags.newArrival && <span className="rounded bg-ink/10 px-2 py-0.5">New Arrival</span>}
+            {product.flags.newArrival && <span className="rounded bg-sky/15 px-2 py-0.5 text-brand-dark">New Arrival</span>}
           </div>
           <div className="mt-6 border-t border-line pt-6">
             <PurchasePanel product={product} />

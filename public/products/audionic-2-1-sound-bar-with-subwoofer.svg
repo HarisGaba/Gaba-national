@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs>
+<ellipse cx="450" cy="640" rx="400" ry="20" fill="url(#shadow)"/>
+<rect x="60" y="470" width="780" height="140" rx="60" fill="url(#dark)"/>
+<circle cx="140" cy="540" r="5" fill="#4a505d"/><circle cx="165" cy="540" r="5" fill="#4a505d"/><circle cx="190" cy="540" r="5" fill="#4a505d"/><circle cx="215" cy="540" r="5" fill="#4a505d"/><circle cx="240" cy="540" r="5" fill="#4a505d"/><circle cx="265" cy="540" r="5" fill="#4a505d"/><circle cx="290" cy="540" r="5" fill="#4a505d"/><circle cx="315" cy="540" r="5" fill="#4a505d"/><circle cx="340" cy="540" r="5" fill="#4a505d"/><circle cx="365" cy="540" r="5" fill="#4a505d"/><circle cx="390" cy="540" r="5" fill="#4a505d"/><circle cx="415" cy="540" r="5" fill="#4a505d"/><circle cx="440" cy="540" r="5" fill="#4a505d"/><circle cx="465" cy="540" r="5" fill="#4a505d"/><circle cx="490" cy="540" r="5" fill="#4a505d"/><circle cx="515" cy="540" r="5" fill="#4a505d"/><circle cx="540" cy="540" r="5" fill="#4a505d"/><circle cx="565" cy="540" r="5" fill="#4a505d"/><circle cx="590" cy="540" r="5" fill="#4a505d"/><circle cx="615" cy="540" r="5" fill="#4a505d"/><circle cx="640" cy="540" r="5" fill="#4a505d"/><circle cx="665" cy="540" r="5" fill="#4a505d"/><circle cx="690" cy="540" r="5" fill="#4a505d"/><circle cx="715" cy="540" r="5" fill="#4a505d"/><circle cx="740" cy="540" r="5" fill="#4a505d"/><circle cx="765" cy="540" r="5" fill="#4a505d"/>
+<text x="450" y="595" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#c7cbd6" text-anchor="middle" letter-spacing="3" opacity="1"  >Audionic</text>
+<ellipse cx="800" cy="900" rx="150" ry="18" fill="url(#shadow)"/>
+<rect x="690" y="560" width="230" height="330" rx="26" fill="url(#dark)"/>
+<circle cx="805" cy="720" r="80" fill="#0c0e13" stroke="#e31e24" stroke-width="8"/>
+<circle cx="805" cy="720" r="26" fill="#2c313c"/></svg>

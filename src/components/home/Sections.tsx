@@ -4,21 +4,23 @@ import { Icon } from "@/components/ui/Icon";
 import { Markdown } from "@/components/ui/Markdown";
 import { cn } from "@/lib/utils";
 
-const USP_ICONS = ["truck", "bolt", "shield", "headset", "star", "sparkle"];
+const USP_ICONS = ["shield", "award", "truck", "headset", "sun", "wallet"];
 
-/** Anex-style trust row: centered icon, title and line of text per column. */
+/** Trust row: icon tile, title and a line of text per column. */
 export function UspStrip({ usps, title }: { usps: SiteSettings["usps"]; title?: string }) {
   if (!usps.length) return null;
   return (
-    <section className="mt-14 border-y border-line bg-surface/70" aria-label={title || "Why shop with us"}>
-      <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-7 py-9 lg:grid-cols-4">
+    <section className="container-page pt-8 sm:pt-10" aria-label={title || "Why shop with us"}>
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {usps.map((u, i) => (
-          <li key={u.title} className="flex flex-col items-center px-1 text-center">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-brand shadow-sm ring-1 ring-line">
+          <li key={u.title} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 shadow-[0_10px_30px_-24px_rgba(11,26,74,0.6)] sm:gap-4 sm:p-5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-dark text-white shadow-md shadow-brand/25 sm:h-12 sm:w-12">
               <Icon name={USP_ICONS[i % USP_ICONS.length]} size={22} />
             </span>
-            <span className="mt-3 text-sm font-bold">{u.title}</span>
-            <span className="mt-0.5 text-xs leading-5 text-muted">{u.text}</span>
+            <span className="min-w-0">
+              <span className="block text-[13px] font-bold leading-tight sm:text-sm">{u.title}</span>
+              <span className="mt-0.5 block text-[11.5px] leading-4 text-muted sm:text-xs sm:leading-5">{u.text}</span>
+            </span>
           </li>
         ))}
       </ul>
@@ -26,12 +28,15 @@ export function UspStrip({ usps, title }: { usps: SiteSettings["usps"]; title?: 
   );
 }
 
-/** Centered section heading with a short brand underline (Anex rhythm, Gaba colours). */
+/** Centered section heading with a short blue underline. */
 export function SectionHeader({ title, subtitle, href, linkLabel = "View all" }: { title: string; subtitle?: string; href?: string; linkLabel?: string }) {
   return (
     <div className="mb-6 text-center sm:mb-8">
-      <h2 className="font-display text-[22px] font-extrabold tracking-tight text-ink sm:text-3xl">{title}</h2>
-      <span className="mx-auto mt-2.5 block h-1 w-12 rounded-full bg-brand" aria-hidden="true" />
+      <h2 className="font-display text-[22px] font-extrabold tracking-tight text-ink sm:text-[32px]">{title}</h2>
+      <span className="mx-auto mt-3 flex w-16 gap-1" aria-hidden="true">
+        <span className="h-1 flex-[3] rounded-full bg-brand" />
+        <span className="h-1 flex-1 rounded-full bg-sky" />
+      </span>
       {subtitle && <p className="mx-auto mt-3 max-w-xl text-sm text-muted">{subtitle}</p>}
       {href && (
         <Link href={href} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-brand">
@@ -42,7 +47,7 @@ export function SectionHeader({ title, subtitle, href, linkLabel = "View all" }:
   );
 }
 
-/** Small icon/image strip (the older Gaba layout); kept as an optional section. */
+/** Small icon/image strip; an optional section. */
 export function CategoryStrip({ categories, title, subtitle }: { categories: Category[]; title: string; subtitle?: string }) {
   if (!categories.length) return null;
   return (
@@ -69,13 +74,13 @@ export function CategoryStrip({ categories, title, subtitle }: { categories: Cat
 }
 
 const CARD_TONES = [
-  "bg-gradient-to-br from-[#ec2422] to-[#9e0f0e] text-white",
-  "bg-gradient-to-br from-[#26262a] to-[#0d0d0f] text-white",
-  "bg-gradient-to-br from-[#f4f4f5] to-[#e4e4e7] text-ink",
-  "bg-gradient-to-br from-[#b3191a] to-[#5e0b0b] text-white",
+  "bg-gradient-to-br from-[#1f3c99] to-[#0b1a4a] text-white",
+  "bg-gradient-to-br from-[#3b9be3] to-[#1f3c99] text-white",
+  "bg-gradient-to-br from-[#eef3fd] to-[#d9e4fa] text-ink",
+  "bg-gradient-to-br from-[#152b75] to-[#081236] text-white",
 ];
 
-/** "Popular Categories": large portrait cards, like Anex, in Gaba red/black/white. */
+/** "Popular Categories": large portrait cards in the blue/white brand tones. */
 export function CategoryCards({ title, subtitle, items }: { title: string; subtitle?: string; items: { category: Category; image: string | null; count: number }[] }) {
   if (!items.length) return null;
   return (
@@ -88,8 +93,9 @@ export function CategoryCards({ title, subtitle, items }: { title: string; subti
               href={`/collections/${c.slug}`}
               className={cn("group relative flex aspect-[4/5] flex-col overflow-hidden rounded-2xl p-4 shadow-sm transition hover:shadow-xl sm:p-5 md:p-4 lg:p-6", CARD_TONES[i % CARD_TONES.length])}
             >
+              <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10" aria-hidden="true" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-75 sm:text-xs">Shop</span>
-              <span className="mt-1 font-display text-lg font-black uppercase leading-[1.05] sm:text-2xl md:text-lg lg:text-2xl xl:text-3xl">{c.name}</span>
+              <span className="mt-1 break-words font-display text-[15px] font-black uppercase leading-[1.05] min-[400px]:text-lg sm:text-2xl md:text-lg lg:text-2xl xl:text-[26px]">{c.name}</span>
               <span className="mt-1 text-[11px] opacity-75 sm:text-xs">
                 {count} {count === 1 ? "product" : "products"}
               </span>
@@ -230,7 +236,7 @@ export function GuidesStrip({ posts }: { posts: Post[] }) {
   if (!posts.length) return null;
   return (
     <section className="container-page pt-14">
-      <SectionHeader title="Guides & Blog" subtitle="Practical tips for buying and using your appliances" href="/blog" />
+      <SectionHeader title="Guides & Blog" subtitle="Practical tips on solar, fans and home appliances" href="/blog" />
       <PostGrid posts={posts.slice(0, 3)} />
     </section>
   );

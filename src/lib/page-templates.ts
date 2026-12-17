@@ -5,7 +5,7 @@ export type BuilderPage = PageKey | "policies";
 export const BUILDER_PAGES: BuilderPage[] = [...PAGE_KEYS, "policies"];
 
 /** Section types usable on any page. */
-const COMMON: SectionType[] = ["page_hero", "content", "image_text", "banner", "usps", "faqs", "newsletter", "products", "reviews", "community"];
+const COMMON: SectionType[] = ["page_hero", "content", "image_text", "banner", "usps", "brands", "faqs", "newsletter", "products", "reviews", "community"];
 
 export interface PageTemplateInfo {
   label: string;
@@ -71,6 +71,7 @@ export const SECTION_INFO: Record<SectionType, { label: string; icon: string; he
   guides: { label: "Guides & blog", icon: "book", help: "Latest blog posts." },
   faqs: { label: "FAQs", icon: "help", help: "The FAQ accordion.", editAt: { href: "/admin/faqs", label: "Edit questions" } },
   newsletter: { label: "Newsletter", icon: "mail", help: "Email sign-up band." },
+  brands: { label: "Top brands", icon: "award", help: "Logos/wordmarks of the brands you sell, each linking to its brand page.", editAt: { href: "/admin/settings#brands", label: "Edit brands in Site & Checkout" } },
   page_hero: { label: "Page header", icon: "image", help: "Big title, subtitle and optional background image." },
   content: { label: "Rich content", icon: "edit", help: "Headings, paragraphs, lists, images, callouts and buttons." },
   image_text: { label: "Image with text", icon: "image", help: "An image beside a block of text." },
@@ -85,7 +86,7 @@ export const SECTION_INFO: Record<SectionType, { label: string; icon: string; he
   collection_products: { label: "Product grid & filters", icon: "grid", help: "Search, tabs, sorting and the product grid." },
   contact_details: { label: "Contact details", icon: "phone", help: "Phones, email, WhatsApp and address from Site settings." },
   contact_form: { label: "Contact form", icon: "mail", help: "Messages arrive in Admin → Messages." },
-  map: { label: "Map", icon: "pin", help: "Google Map of the store address (Karachi)." },
+  map: { label: "Map", icon: "pin", help: "Google Map of the store address." },
   blog_list: { label: "Blog post grid", icon: "book", help: "All published posts." },
   post_header: { label: "Post header", icon: "book", help: "Title, date and cover image." },
   post_body: { label: "Post content", icon: "edit", help: "The article itself." },

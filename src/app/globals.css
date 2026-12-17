@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #ec2422;
-  --color-brand-dark: #c41412;
-  --color-ink: #1d1d1f;
-  --color-ink-soft: #4a4a4f;
-  --color-muted: #8a8a90;
-  --color-line: #e8e8eb;
-  --color-surface: #f6f6f7;
+  /* Sind Radio House: royal blue + white (from the visiting card) */
+  --color-brand: #1f3c99;
+  --color-brand-dark: #152b75;
+  --color-brand-soft: #eaf0fc;
+  --color-navy: #0b1a4a;
+  --color-sky: #3b9be3;
+  --color-ink: #121a33;
+  --color-ink-soft: #46506b;
+  --color-muted: #848ca3;
+  --color-line: #e3e8f2;
+  --color-surface: #f4f7fc;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
   --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --animate-marquee: marquee 28s linear infinite;
@@ -31,6 +35,10 @@
   body {
     @apply bg-white text-ink antialiased;
   }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
@@ -51,13 +59,16 @@
   @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-brand {
-  @apply btn bg-brand text-white hover:bg-brand-dark;
+  @apply btn bg-brand text-white shadow-[0_8px_20px_-10px_var(--color-brand)] hover:bg-brand-dark;
 }
 @utility btn-dark {
-  @apply btn bg-ink text-white hover:bg-black;
+  @apply btn bg-navy text-white hover:bg-black;
+}
+@utility btn-white {
+  @apply btn bg-white text-brand shadow-sm hover:bg-brand-soft;
 }
 @utility btn-outline {
-  @apply btn border border-line bg-white text-ink hover:border-ink;
+  @apply btn border border-line bg-white text-ink hover:border-brand hover:text-brand;
 }
 @utility section-title {
   @apply font-display text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl;
@@ -75,4 +86,10 @@
 }
 @utility card {
   @apply rounded-lg border border-line bg-white;
+}
+
+/* Soft blue page wash used behind premium sections */
+@utility bg-brand-wash {
+  background-image: radial-gradient(1200px 400px at 10% -10%, rgba(59, 155, 227, 0.12), transparent 60%),
+    radial-gradient(900px 380px at 100% 0%, rgba(31, 60, 153, 0.1), transparent 60%);
 }

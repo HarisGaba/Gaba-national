@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs>
+<ellipse cx="500" cy="900" rx="330" ry="24" fill="url(#shadow)"/>
+<g transform="translate(90 60) scale(.82)">    <rect x="488" y="60" width="24" height="200" rx="10" fill="#b9c1ce"/>
+<g transform="rotate(0 500 470)"><path d="M500 470 C 520 400, 560 210, 610 120 C 640 70, 700 95, 690 150 C 670 260, 590 400, 530 480Z" fill="url(#white)" stroke="#c9d1df" stroke-width="3"/></g><g transform="rotate(120 500 470)"><path d="M500 470 C 520 400, 560 210, 610 120 C 640 70, 700 95, 690 150 C 670 260, 590 400, 530 480Z" fill="url(#white)" stroke="#c9d1df" stroke-width="3"/></g><g transform="rotate(240 500 470)"><path d="M500 470 C 520 400, 560 210, 610 120 C 640 70, 700 95, 690 150 C 670 260, 590 400, 530 480Z" fill="url(#white)" stroke="#c9d1df" stroke-width="3"/></g>
+<circle cx="500" cy="470" r="120" fill="url(#steel)" stroke="#c3cbda" stroke-width="3"/>
+<circle cx="500" cy="470" r="80" fill="#1f3c99"/>
+<circle cx="500" cy="470" r="30" fill="#fff" opacity=".85"/></g>
+<rect x="395" y="820" width="145" height="46" rx="23" fill="#3b9be3"/><text x="467.5" y="851" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="1" opacity="1"  >AC / DC</text>
+<text x="500" y="960" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#1f3c99" text-anchor="middle" letter-spacing="0" opacity="1"  >AC/DC</text></svg>

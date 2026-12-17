@@ -96,7 +96,7 @@ function BlockFields({ block: b, set }: { block: ContentBlock; set: (patch: Part
     case "image":
       return (
         <div className="space-y-2">
-          <ImageField label="Picture" value={b.src} onChange={(v) => set({ src: v })} />
+          <ImageField label="Picture" value={b.src} onChange={(v) => set({ src: v })} size="contentImage" />
           <div className="grid gap-2 sm:grid-cols-2">
             <TextInput label="Alt text" value={b.alt} onChange={(v) => set({ alt: v })} />
             <TextInput label="Caption" value={b.caption} onChange={(v) => set({ caption: v })} />

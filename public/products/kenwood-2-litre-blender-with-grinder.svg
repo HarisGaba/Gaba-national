@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs>
+<ellipse cx="500" cy="905" rx="210" ry="24" fill="url(#shadow)"/>
+<path d="M370 140 H640 L600 560 H410Z" fill="#dcecff" fill-opacity=".65" stroke="#9fb4d6" stroke-width="5"/>
+<path d="M640 200 h50 a20 20 0 0 1 20 20 v190 a20 20 0 0 1 -20 20 h-70" fill="none" stroke="#9fb4d6" stroke-width="14"/>
+<rect x="355" y="110" width="300" height="40" rx="14" fill="#0b1a4a"/>
+<line x1="420" y1="260" x2="460" y2="260" stroke="#9fb4d6" stroke-width="4"/><line x1="420" y1="330" x2="460" y2="330" stroke="#9fb4d6" stroke-width="4"/><line x1="420" y1="400" x2="460" y2="400" stroke="#9fb4d6" stroke-width="4"/><line x1="420" y1="470" x2="460" y2="470" stroke="#9fb4d6" stroke-width="4"/>
+<path d="M470 520 l60 -30 M470 490 l60 30" stroke="#8d97a8" stroke-width="8" stroke-linecap="round"/>
+<path d="M380 560 H630 L660 880 H350Z" fill="#1a1a1a"/>
+<circle cx="505" cy="720" r="52" fill="url(#steel)" stroke="#fff" stroke-width="6"/>
+<text x="505" y="840" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="32" font-weight="900" fill="#fff" text-anchor="middle" letter-spacing="0" opacity="1"  >Kenwood</text></svg>

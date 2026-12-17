@@ -7,6 +7,6 @@ export const metadata = { title: "Add product" };
 
 export default async function Page() {
   await requirePage("products");
-  const categories = (await store.list("categories")).sort((a, b) => a.order - b.order);
-  return <ProductForm initial={blankProduct()} categories={categories} />;
+  const [categories, settings] = await Promise.all([store.list("categories"), store.getSettings()]);
+  return <ProductForm initial={blankProduct()} categories={categories.sort((a, b) => a.order - b.order)} brands={settings.brands.map((b) => b.name)} />;
 }

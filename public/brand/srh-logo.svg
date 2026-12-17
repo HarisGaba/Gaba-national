@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 144" width="600" height="144"><defs></defs><g transform="translate(4 4) scale(1)">
+<rect x="4" y="4" width="232" height="128" rx="30" fill="#fff" stroke="#1f3c99" stroke-width="6"/>
+<rect x="16" y="16" width="208" height="104" rx="22" fill="none" stroke="#1f3c99" stroke-width="2" opacity=".35"/>
+<text x="134" y="104" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="86" font-weight="900" fill="#0b1a4a" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" transform="skewX(-6)">SRH</text>
+<text x="128" y="98" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="86" font-weight="900" fill="#1f3c99" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" transform="skewX(-6)">SRH</text>
+</g>
+<text x="264" y="64" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="38" font-weight="900" fill="#1f3c99" text-anchor="start" letter-spacing="0" opacity="1" textLength="328" lengthAdjust="spacingAndGlyphs" >SIND RADIO HOUSE</text>
+<rect x="264" y="80" width="40" height="5" rx="2.5" fill="#3b9be3"/>
+<text x="314" y="89" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0b1a4a" text-anchor="start" letter-spacing="0" opacity="1" textLength="200" lengthAdjust="spacingAndGlyphs" >SIND TV HOUSE</text>
+<text x="264" y="122" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#6b7591" text-anchor="start" letter-spacing="0" opacity="1" textLength="296" lengthAdjust="spacingAndGlyphs" >REGAL MARKET · SADDAR · KARACHI</text></svg>

@@ -7,7 +7,7 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<s
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getCategory((await params).slug);
-  return c ? { title: `${c.name} Price in Pakistan`, description: c.blurb || `Shop Gaba National ${c.name} at the best prices in Pakistan.` } : {};
+  return c ? { title: `${c.name} Price in Pakistan`, description: c.blurb || `Shop ${c.name} from top brands at the best prices in Pakistan. Sind Radio House, Regal Market Saddar, Karachi.` } : {};
 }
 
 /** Every category page uses the global "Category / Collection Page" template from /admin → Page Builder. */

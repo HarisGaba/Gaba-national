@@ -9,11 +9,11 @@ import { api, Drawer, PageHeader, Select, TextInput, Toggle, useAdminUi } from "
 
 type Draft = { id: string; username: string; name: string; email: string; role: "super_admin" | "staff"; permissions: Permission[]; active: boolean; password: string; currentPassword?: string };
 
-/** Strong, easy-to-read password, e.g. "Gne-7kq4-m9xt-2pwz". */
+/** Strong, easy-to-read password, e.g. "Srh-7kq4-m9xt-2pwz". */
 function generatePassword(): string {
   const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
   const block = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => alphabet[b % alphabet.length]).join("");
-  return `Gne-${block()}-${block()}-${block()}`;
+  return `Srh-${block()}-${block()}-${block()}`;
 }
 
 const blank = (): Draft => ({ id: "", username: "", name: "", email: "", role: "staff", permissions: ["dashboard", "orders"], active: true, password: "" });

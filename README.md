@@ -1,6 +1,6 @@
-# Gaba National Storefront
+# Sind Radio House Storefront
 
-Gaba National (GNE) runs this store as a **standalone e-commerce system**. It doesn't use Shopify or any other hosted platform, and has no per-user or monthly app fees. Products, checkout, orders, staff accounts, and page layout all live in this project.
+**Sind Radio House & Sind TV House** (10-B Rehman Mansion, Regal Market, Saddar, Karachi) runs this store as a **standalone e-commerce system**: ACs, refrigerators, washing machines, LED TVs, kitchen appliances, solar panels, inverters and AC/DC fans from Gaba National, Haier, Gree, Dawlance, PEL, Samsung, TCL, EcoStar, Kenwood, Midea, Akira, Audionic and more. It doesn't use Shopify or any other hosted platform, and has no per-user or monthly app fees. Products, checkout, orders, staff accounts, and page layout all live in this project.
 
 **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · JSON-file data store. You don't need to install a database.
 
@@ -28,12 +28,14 @@ Production: `npm run build && npm start`. Requires Node 18.18 or newer (Node 20 
 ## What's in the store
 
 **Storefront**
-- **Homepage**, laid out like Anex's homepage and built in the Page Builder: an info/promo strip, a header with search, the hero, Popular Categories cards, Best Sellers, a row for each category, Featured, New Arrivals, the community/social strip, reviews, guides, FAQs, an about text block, the trust strip, the newsletter, and the footer.
+- **Theme:** royal blue and white, from the shop's visiting card (`src/app/globals.css`; the main colour can also be changed in Site & Checkout). Logo: `public/brand/srh-logo.svg`.
+- **Homepage**, built in the Page Builder: info strip, header with search and WhatsApp, the hero banners, trust strip (Original Products · Expert Advice · Competitive Prices · After Sales Support), category cards, **Top Brands**, Best Sellers, Solar, a call/WhatsApp promo banner, AC/DC Fans, ACs, Featured (with the solar banner), TVs, Refrigerators, Washing Machines, Kitchen, New Arrivals, reviews, guides, FAQs, about text and the newsletter. A floating WhatsApp button is on every page.
+- **Brands:** `/brands` and `/brands/<slug>` list each brand's products. Brands (name, colour, logo, short line) are managed in **Admin → Site & Checkout → Brands**; a product belongs to a brand when its **Brand** field matches. The shop has a brand filter.
 - **Shop and category pages:** live search by name, model, or category, category tabs, sorting, and an in-stock filter.
 - **Product pages:** gallery, colour/option picker, specs, quick view, and the cart drawer.
 - **Native checkout (`/checkout`):** customer details; payment by Cash on Delivery, bank transfer, or card (a placeholder until a payment gateway is connected); coupons and delivery fees. Prices are always recalculated on the server, and stock is checked and reserved.
 - **Receipt** at `/order/<number>?t=<secret>`. Customers track orders at **`/track`** using the order number plus phone, with a status for each item.
-- **`/about`**, **`/contact`** (details, contact form and a Karachi map) and policy pages at **`/policies/<slug>`** (Shipping, Refund, Warranty, Privacy, Terms). All are edited in the Page Builder.
+- **`/about`**, **`/contact`** (details, contact form and a map of Regal Market, Saddar) and policy pages at **`/policies/<slug>`** (Shipping, Refund, Warranty, Privacy, Terms). All are edited in the Page Builder.
 
 **Admin (`/admin`)**
 
@@ -71,7 +73,7 @@ A dropdown at the top of the Page Builder chooses what you're editing. Each choi
 - **Rich content editor** (rich content sections and policy pages): add, reorder and delete blocks: heading, paragraph, bullet or numbered list, image (upload), callout box, button and divider. Text supports `**bold**`, `*italic*` and `[link](/shop)`.
 - **Per-product overrides:** in **Products → edit → Page overrides**, give one product its own **badge** (shown on its card and page), **promotional banner** (replaces the template banner; it shows even when the template banner is hidden) and **warranty text**.
 - Policy pages can be **Draft** (hidden, returns 404) or **Published**. They are listed in the sitemap. Old `/pages/<slug>` links redirect permanently to `/policies/<slug>`.
-- The **Warranty, Privacy and Terms** pages start with a draft text and a yellow "Draft for the Gaba National team" note. **Have them checked, then delete the note.**
+- The **Warranty, Privacy and Terms** pages start with a draft text and a yellow "Draft for the Sind Radio House team" note. **Have them checked, then delete the note.**
 - Contact-form messages arrive in **Admin → Messages** (needs the Orders permission). The form has a honeypot, a minimum fill time and a rate limit.
 - The preview iframe is never counted in Analytics or the Facebook Pixel.
 
@@ -80,7 +82,7 @@ A dropdown at the top of the Page Builder chooses what you're editing. Each choi
 **The primary admin comes from `.env.local`:**
 
 ```
-ADMIN_EMAIL=gaba9211@gmail.com      # test account: swap for the client's email
+ADMIN_EMAIL=gaba9211@gmail.com      # test account: swap for the shop's email (e.g. sindradiohouse@gmail.com)
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD=admin@123            # test password: swap for a strong one before launch
 ```
@@ -117,7 +119,7 @@ Without SMTP, the code appears in the server terminal (and in `data/dev-otp-outb
    SMTP_PORT=465
    SMTP_USER=gaba9211@gmail.com
    SMTP_PASS=abcdabcdabcdabcd
-   SMTP_FROM="Gaba National Admin <gaba9211@gmail.com>"
+   SMTP_FROM="Sind Radio House Admin <gaba9211@gmail.com>"
    ```
    With `ADMIN_OTP_PROVIDER=auto` (the default), SMTP is used as soon as `SMTP_HOST` is set.
 3. Sign in, open **My account**, and click **Send test email**. If anything is wrong, the error message from the mail server is shown, and codes fall back to the server log, so the Admin is never locked out.
@@ -187,7 +189,7 @@ Start the server, then run `npm run test:e2e` (set `E2E_BASE=http://localhost:31
 - **Passwords:** only super admins view or change staff passwords. Forgot password is refused for staff and for a second super admin. The primary Admin's reset flow is run end to end, resetting to the **same** password, so your login doesn't change.
 - **Checkout and orders:**
   - Prices are recalculated on the server, and stock limits are enforced.
-  - Orders get numbers like `GN-<year>-0001`.
+  - Orders get numbers like `SRH-<year>-0001`.
   - The receipt needs its secret token, and tracking needs the matching phone number.
   - The status flow runs Confirmed, then per-item Dispatched, then Delivered and paid. Cancelling returns stock, only once.
 - **Access control:** each permission returns 403 when missing and hides its menu items; staff can't escalate themselves; deactivation signs a user out at once.
@@ -244,16 +246,37 @@ What the app needs: **one always-on Node.js process with a writable disk**, abou
 | Oracle Cloud "Always Free" VM | 0 | Works, but signup and capacity are unpredictable. Good for staging or backup. |
 | Vercel/Netlify free tiers | — | **Not suitable as-is**: their filesystem is read-only, and the free plans exclude commercial use. They would need the database switch above. |
 
-- **Domain:** `gabanational.net` is already owned; renewal is about 4–5k PKR/year. Put DNS on **Cloudflare's free plan**, which adds a CDN and caching and reduces server load.
+- **Domain:** a `.pk` or `.com` domain costs about 3–5k PKR/year. Put DNS on **Cloudflare's free plan**, which adds a CDN and caching and reduces server load.
 - **Email:** use the domain registrar's free forwarding, or Zoho Mail's free tier, rather than paid hosting email.
 - **Rough plan within 30k:** a cPanel Node plan for 3 years (~25k) plus Cloudflare (free), with the domain paid separately. Or a VPS for about 2 years. Prefer annual billing, and avoid add-ons such as paid SSL, "site builders", or paid backups. The backup command above is free.
 
 \*Prices change. Confirm current prices with the provider before buying.
 
+## Image sizes (shown in the admin)
+
+Every upload field in the admin shows its recommended size, and warns after upload when a picture has the wrong shape or is too small. The sizes live in `src/lib/image-sizes.ts`:
+
+| Where | Size |
+| --- | --- |
+| Product images | **1000 × 1000 px** square, white/transparent background |
+| Hero banner (desktop / mobile) | **1600 × 500** / **900 × 600** |
+| Promo banner (desktop / mobile) | 1600 × 400 / 900 × 600 |
+| Feature banner (beside Featured) | 725 × 800 |
+| Category image | 600 × 600 |
+| Brand logo | 400 × 160 transparent PNG |
+| Site logo | 600 × 144 transparent PNG |
+| Blog cover | 1200 × 675 |
+| Page header background | 1920 × 600 |
+| Image with text | 1200 × 900 |
+| Customer photo (reviews) | 900 × 1200 |
+
+The starter banners (`public/banners/`) and the product pictures of the non-Gaba products (`public/products/`) are drawn illustrations. Replace product pictures with real photos in Products → edit → Images as they become available. **Prices of the starter products are estimates: check every price in Admin → Products before launch.**
+
 ## Project structure
 
 ```
 data/                     JSON store + uploads (see above)
+public/                   logo, starter banners, product & category illustrations
 scripts/                  e2e.mjs (tests), admin-user.mjs (recover/create super admin)
 src/app/(store)/          storefront: home, shop, collections, products, checkout, order, track, contact, pages, blog
 src/app/admin/            login + admin panel screens (each guarded by requirePage)

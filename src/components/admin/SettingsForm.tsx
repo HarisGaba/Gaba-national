@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { FooterColumn, SiteSettings } from "@/types/catalog";
+import type { BrandInfo, FooterColumn, SiteSettings } from "@/types/catalog";
 import { Icon } from "@/components/ui/Icon";
+import { slugify } from "@/lib/utils";
 import { api, ImageField, move, PageHeader, Panel, ReorderButtons, Select, StringList, TextArea, TextInput, useAdminUi } from "./ui";
 
 const PLATFORMS = ["facebook", "instagram", "linkedin", "youtube", "tiktok", "x"] as const;
@@ -44,7 +45,7 @@ export function SettingsForm({ initial, env }: { initial: SiteSettings; env?: { 
           <TextInput label="Short name" value={s.brand.shortName} onChange={(v) => upd("brand", { ...s.brand, shortName: v })} />
         </div>
         <TextInput label="Tagline" value={s.brand.tagline} onChange={(v) => upd("brand", { ...s.brand, tagline: v })} />
-        <ImageField label="Logo" value={s.brand.logo} onChange={(v) => upd("brand", { ...s.brand, logo: v })} hint="Transparent PNG or SVG, about 300 × 72 px." aspect="aspect-[300/72]" />
+        <ImageField label="Logo" value={s.brand.logo} onChange={(v) => upd("brand", { ...s.brand, logo: v })} size="logo" />
         <label className="block">
           <span className="field-label">Brand colour</span>
           <div className="flex items-center gap-2">
@@ -54,6 +55,39 @@ export function SettingsForm({ initial, env }: { initial: SiteSettings; env?: { 
           <span className="field-hint block">Used for buttons, badges and highlights across the store.</span>
         </label>
       </Panel>
+
+      <div id="brands" className="scroll-mt-20">
+        <Panel title="Brands" description="Brands you sell. They appear in the homepage “Top brands” strip, at /brands and in the shop's brand filter. A product belongs to a brand when its Brand field matches the name.">
+          {s.brands.map((b, i) => {
+            const setBrand = (patch: Partial<BrandInfo>) => upd("brands", s.brands.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+            return (
+              <div key={i} className="rounded-lg border border-line p-4">
+                <div className="flex items-end gap-2">
+                  <ReorderButtons index={i} length={s.brands.length} onMove={(a, c) => upd("brands", move(s.brands, a, c))} />
+                  <TextInput label="Brand name" value={b.name} onChange={(v) => setBrand({ name: v, slug: b.slug && b.slug !== slugify(b.name) ? b.slug : slugify(v) })} className="flex-1" />
+                  <label className="block">
+                    <span className="field-label">Colour</span>
+                    <input type="color" value={b.color} onChange={(e) => setBrand({ color: e.target.value })} className="h-10 w-14 cursor-pointer rounded-md border border-line" aria-label={`${b.name || "Brand"} colour`} />
+                  </label>
+                  <button type="button" onClick={() => upd("brands", s.brands.filter((_, j) => j !== i))} className="grid h-10 w-10 shrink-0 place-items-center rounded-md text-muted hover:bg-red-50 hover:text-red-600" aria-label="Remove brand">
+                    <Icon name="trash" size={16} />
+                  </button>
+                </div>
+                <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                  <TextInput label="Page address" value={b.slug} onChange={(v) => setBrand({ slug: slugify(v) })} hint={`/brands/${b.slug || "…"}`} />
+                  <TextInput label="Short line" value={b.tagline} onChange={(v) => setBrand({ tagline: v })} placeholder="e.g. Inverter ACs, LED TVs and refrigerators" />
+                </div>
+                <div className="mt-3">
+                  <ImageField label="Logo (optional)" value={b.logo} onChange={(v) => setBrand({ logo: v || undefined })} size="brandLogo" />
+                </div>
+              </div>
+            );
+          })}
+          <button type="button" className="btn-outline py-2" onClick={() => upd("brands", [...s.brands, { slug: "", name: "", color: "#1f3c99" }])}>
+            <Icon name="plus" size={16} /> Add brand
+          </button>
+        </Panel>
+      </div>
 
       <Panel title="Service highlights" description="The strip under the hero (delivery, warranty, support…).">
         {s.usps.map((u, i) => (
@@ -75,7 +109,7 @@ export function SettingsForm({ initial, env }: { initial: SiteSettings; env?: { 
 
       <Panel title="Contact details">
         <TextArea label="Address" rows={2} value={s.contact.address} onChange={(v) => upd("contact", { ...s.contact, address: v })} />
-        <StringList label="Phone numbers" values={s.contact.phones} onChange={(v) => upd("contact", { ...s.contact, phones: v })} placeholder="021-32723323" hint="The first number appears in the header and the cart's call-to-order button." />
+        <StringList label="Phone numbers" values={s.contact.phones} onChange={(v) => upd("contact", { ...s.contact, phones: v })} placeholder="021-32724523" hint="The first number appears in the header and the cart's call-to-order button." />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="Email" type="email" value={s.contact.email} onChange={(v) => upd("contact", { ...s.contact, email: v })} />
           <TextInput label="WhatsApp number" value={s.contact.whatsapp} onChange={(v) => upd("contact", { ...s.contact, whatsapp: v })} placeholder="92300xxxxxxx" />

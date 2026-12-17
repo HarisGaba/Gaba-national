@@ -1,90 +1,79 @@
 {
   "brand": {
-    "name": "Gaba National",
-    "shortName": "GNE",
-    "tagline": "Buy Home Appliances at Best Prices in Pakistan",
-    "logo": "/uploads/catalog/df37920f-GABA.png",
-    "primaryColor": "#ec2422"
+    "name": "Sind Radio House",
+    "shortName": "SRH",
+    "tagline": "Your One Stop Shop for All Electronic Needs",
+    "logo": "/brand/srh-logo.svg",
+    "primaryColor": "#1f3c99"
   },
   "announcements": [
-    "Delivery time: 4 to 5 working days across Pakistan. Same-day delivery in Karachi.",
-    "Official Gaba National warranty on every appliance."
+    "Your one stop shop for all electronic needs · Regal Market Saddar, Karachi",
+    "Solar inverter plates, hybrid inverters & AC/DC fans now available",
+    "Original products with official company warranty · Call or WhatsApp 0300-2668588"
   ],
   "usps": [
     {
-      "title": "Nationwide Delivery",
-      "text": "4 to 5 working days across Pakistan"
+      "title": "Original Products",
+      "text": "Genuine stock with official warranty"
     },
     {
-      "title": "Same-Day in Karachi",
-      "text": "Fast delivery within Karachi"
+      "title": "Expert Advice",
+      "text": "Free help choosing solar, ACs & more"
     },
     {
-      "title": "Official Warranty",
-      "text": "Genuine Gaba National products"
+      "title": "Competitive Prices",
+      "text": "Dealer prices on top brands"
     },
     {
-      "title": "Customer Support",
-      "text": "021-32723323"
+      "title": "After Sales Support",
+      "text": "Installation & service help"
     }
   ],
   "contact": {
-    "address": "Plot B/ Sector 6F Near Driving License Branch, Korangi, Karachi.",
+    "address": "10-B, Rehman Mansion, Regal Market, Saddar, Karachi",
     "phones": [
-      "021-32723323",
-      "021-32770863"
+      "0300-2668588",
+      "021-32724523",
+      "021-32733472"
     ],
-    "email": "info@gabanational.net",
-    "whatsapp": "",
-    "hours": ""
+    "email": "sindradiohouse@gmail.com",
+    "whatsapp": "0342-2044157",
+    "hours": "Mon–Sat, 11am–9pm"
   },
-  "socials": [
-    {
-      "platform": "facebook",
-      "url": "https://www.facebook.com/gabanational.net"
-    },
-    {
-      "platform": "instagram",
-      "url": "https://instagram.com/gabanational/"
-    },
-    {
-      "platform": "linkedin",
-      "url": "https://www.linkedin.com/company/gabanationalelectronics"
-    }
-  ],
+  "socials": [],
   "footer": {
-    "about": "Gaba National Electronics (GNE) makes home appliances for Pakistani households: air conditioners, refrigerators, laundry, water dispensers and kitchen appliances.",
+    "about": "Sind Radio House & Sind TV House, Regal Market Saddar, Karachi: authorised dealer of Gaba National, Haier, Gree, Dawlance, PEL, Samsung, TCL, EcoStar, Kenwood, Midea, Akira and Audionic. ACs, refrigerators, washing machines, LED TVs, microwave ovens, solar panels, inverters and AC/DC fans under one roof.",
     "columns": [
       {
         "title": "Information",
         "links": [
           {
-            "label": "Blogs",
-            "href": "/blog"
-          },
-          {
-            "label": "Complaint",
-            "href": "https://gabanational.net/complaint-form/"
-          },
-          {
-            "label": "Contact us",
-            "href": "/contact"
-          },
-          {
-            "label": "Refund Policy",
-            "href": "/policies/refund-policy"
-          },
-          {
-            "label": "Shipping Policy",
-            "href": "/policies/shipping-policy"
+            "label": "All Brands",
+            "href": "/brands"
           },
           {
             "label": "Track Your Order",
             "href": "/track"
           },
           {
+            "label": "Guides & Blog",
+            "href": "/blog"
+          },
+          {
             "label": "About us",
             "href": "/about"
+          },
+          {
+            "label": "Contact us",
+            "href": "/contact"
+          },
+          {
+            "label": "Shipping Policy",
+            "href": "/policies/shipping-policy"
+          },
+          {
+            "label": "Refund Policy",
+            "href": "/policies/refund-policy"
           },
           {
             "label": "Warranty Policy",
@@ -101,29 +90,145 @@
         ]
       }
     ],
-    "copyright": "Copyright © {year} Gaba National. All Rights Reserved.",
+    "copyright": "Copyright © {year} Sind Radio House. All Rights Reserved.",
     "paymentBadges": [
       "Cash on Delivery",
+      "Bank Transfer",
       "Visa",
-      "Mastercard",
-      "Bank Transfer"
+      "Mastercard"
     ]
   },
   "newsletter": {
     "title": "Get deals in your inbox",
-    "text": "New arrivals, sale alerts and appliance guides from Gaba National."
+    "text": "New arrivals, price drops and solar tips from Sind Radio House."
   },
+  "brands": [
+    {
+      "slug": "gaba-national",
+      "name": "Gaba National",
+      "color": "#e2231a",
+      "tagline": "ACs, refrigerators, freezers, washing machines and kitchen appliances"
+    },
+    {
+      "slug": "haier",
+      "name": "Haier",
+      "color": "#005aab",
+      "tagline": "Inverter ACs, refrigerators, washing machines and LED TVs"
+    },
+    {
+      "slug": "gree",
+      "name": "Gree",
+      "color": "#0068b7",
+      "tagline": "Inverter air conditioners"
+    },
+    {
+      "slug": "dawlance",
+      "name": "Dawlance",
+      "color": "#c8102e",
+      "tagline": "Refrigerators, inverter ACs, washing machines and microwave ovens"
+    },
+    {
+      "slug": "pel",
+      "name": "PEL",
+      "color": "#0b4ea2",
+      "tagline": "Inverter ACs and refrigerators"
+    },
+    {
+      "slug": "samsung",
+      "name": "Samsung",
+      "color": "#1428a0",
+      "tagline": "LED TVs, inverter ACs, refrigerators and washing machines"
+    },
+    {
+      "slug": "tcl",
+      "name": "TCL",
+      "color": "#e1251b",
+      "tagline": "QLED & smart TVs and inverter ACs"
+    },
+    {
+      "slug": "ecostar",
+      "name": "EcoStar",
+      "color": "#1d4e9e",
+      "tagline": "LED TVs and inverter ACs"
+    },
+    {
+      "slug": "kenwood",
+      "name": "Kenwood",
+      "color": "#1a1a1a",
+      "tagline": "Inverter ACs, microwave ovens and kitchen appliances"
+    },
+    {
+      "slug": "midea",
+      "name": "Midea",
+      "color": "#0092d8",
+      "tagline": "Inverter ACs and home appliances"
+    },
+    {
+      "slug": "akira",
+      "name": "Akira",
+      "color": "#d0021b",
+      "tagline": "LED TVs and home appliances"
+    },
+    {
+      "slug": "audionic",
+      "name": "Audionic",
+      "color": "#e31e24",
+      "tagline": "Sound bars, speakers and audio"
+    },
+    {
+      "slug": "longi",
+      "name": "Longi",
+      "color": "#e60012",
+      "tagline": "Tier-1 N-Type and bifacial solar panels"
+    },
+    {
+      "slug": "jinko-solar",
+      "name": "Jinko Solar",
+      "color": "#1b5aa6",
+      "tagline": "Tiger Neo N-Type solar panels"
+    },
+    {
+      "slug": "canadian-solar",
+      "name": "Canadian Solar",
+      "color": "#d71920",
+      "tagline": "High-efficiency mono and bifacial solar panels"
+    },
+    {
+      "slug": "inverex",
+      "name": "Inverex",
+      "color": "#0a7f4f",
+      "tagline": "Hybrid solar inverters and lithium batteries"
+    },
+    {
+      "slug": "gfc",
+      "name": "GFC",
+      "color": "#d81f26",
+      "tagline": "AC/DC inverter ceiling, pedestal and bracket fans"
+    },
+    {
+      "slug": "pak-fan",
+      "name": "Pak Fan",
+      "color": "#1a4f9c",
+      "tagline": "AC/DC inverter ceiling and bracket fans"
+    },
+    {
+      "slug": "royal-fans",
+      "name": "Royal Fans",
+      "color": "#8f1d21",
+      "tagline": "AC/DC inverter ceiling and pedestal fans"
+    }
+  ],
   "featureBanner": {
-    "image": "/uploads/catalog/26841a45-750x800_Feature_Prodcut_Banner.png",
-    "href": "/collections/water-dispenser",
-    "alt": "Gaba National feature products: T3 Inverter AC, water dispenser and table-top water dispenser"
+    "image": "/banners/feature-portrait.svg",
+    "href": "/collections/solar",
+    "alt": "Go solar with Sind Radio House: panels, hybrid inverters, batteries and AC/DC fans"
   },
   "seo": {
-    "title": "Gaba National | Buy Home Appliances at Best Prices in Pakistan",
-    "description": "Official Gaba National (GNE) store: inverter ACs, refrigerators, washing machines, water dispensers and kitchen appliances with delivery across Pakistan."
+    "title": "Sind Radio House | ACs, Solar Panels, AC/DC Fans & Electronics in Karachi",
+    "description": "Sind Radio House & Sind TV House, Regal Market Saddar Karachi: authorised dealer of Haier, Gree, Dawlance, PEL, Samsung, TCL, Gaba National and more. ACs, refrigerators, LED TVs, solar panels, inverters and AC/DC fans at the best prices."
   },
   "checkout": {
-    "orderPrefix": "GN",
+    "orderPrefix": "SRH",
     "shippingFee": 0,
     "freeShippingOver": null,
     "payments": {
@@ -135,7 +240,7 @@
       "bank_transfer": {
         "enabled": true,
         "label": "Bank Transfer",
-        "instructions": "Transfer the order total to our bank account. Account details will be shared on confirmation call. Please mention your order number as the reference."
+        "instructions": "Transfer the order total to our bank account. Account details are shared on the confirmation call. Please use your order number as the reference."
       },
       "card": {
         "enabled": false,
@@ -155,10 +260,10 @@
       "apiPassword": "",
       "baseUrl": "https://merchantapi.leopardscourier.com/api/",
       "originCity": "self",
-      "shipperName": "Gaba National",
-      "shipperPhone": "021-32723323",
-      "shipperEmail": "info@gabanational.net",
-      "shipperAddress": "Plot B/ Sector 6F Near Driving License Branch, Korangi, Karachi.",
+      "shipperName": "Sind Radio House",
+      "shipperPhone": "0300-2668588",
+      "shipperEmail": "sindradiohouse@gmail.com",
+      "shipperAddress": "10-B, Rehman Mansion, Regal Market, Saddar, Karachi",
       "trackingUrlTemplate": "https://www.leopardscourier.com/leopards-tracking?cn={cn}",
       "defaultWeightGrams": 1000
     }

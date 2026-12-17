@@ -46,3 +46,16 @@ export function colorFor(name: string): string | null {
 export function isExternal(href: string): boolean {
   return /^https?:\/\//i.test(href);
 }
+
+/** wa.me link for a Pakistani number written as 0342-2044157, +92 342… or 92342…; `text` pre-fills the message. */
+export function waLink(number: string, text?: string): string {
+  let digits = number.replace(/[^0-9]/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  else if (digits.startsWith("0")) digits = `92${digits.slice(1)}`;
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
+
+/** tel: link for a phone number as written on the site. */
+export function telLink(number: string): string {
+  return `tel:${number.replace(/[^0-9+]/g, "")}`;
+}

@@ -114,7 +114,7 @@ export function verifyTotp(secret: string, code: string, lastStep = 0): number |
   return null;
 }
 
-export function otpauthUri(secret: string, username: string, issuer = "Gaba National Admin"): string {
+export function otpauthUri(secret: string, username: string, issuer = "Sind Radio House Admin"): string {
   const label = encodeURIComponent(`${issuer}:${username}`);
   return `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 }
@@ -200,18 +200,18 @@ async function sendMail(to: string, mail: Mail) {
       socketTimeout: 20_000,
     });
   }
-  const from = process.env.SMTP_FROM || `Gaba National Admin <${process.env.SMTP_USER}>`;
+  const from = process.env.SMTP_FROM || `Sind Radio House Admin <${process.env.SMTP_USER}>`;
   await transporter.sendMail({ from, to, ...mail });
 }
 
 function codeMessage(code: string): Mail {
   return {
-    subject: `${code} is your Gaba National admin sign-in code`,
-    text: `Your Gaba National admin sign-in code is ${code}.
+    subject: `${code} is your Sind Radio House admin sign-in code`,
+    text: `Your Sind Radio House admin sign-in code is ${code}.
 
 It expires in 10 minutes. If you didn't try to sign in, change your password and tell your super admin.`,
     html: `<div style="font-family:Arial,sans-serif;max-width:420px;margin:auto;padding:24px;border:1px solid #eee;border-radius:12px">
-<p style="margin:0 0 8px;color:#ec2422;font-weight:800;letter-spacing:1px">GNE · Gaba National Admin</p>
+<p style="margin:0 0 8px;color:#1f3c99;font-weight:800;letter-spacing:1px">SRH · Sind Radio House Admin</p>
 <p style="margin:0 0 16px;color:#333">Your sign-in code:</p>
 <p style="margin:0 0 16px;font-size:32px;font-weight:700;letter-spacing:8px;color:#111">${code}</p>
 <p style="margin:0;color:#666;font-size:13px">It expires in 10 minutes. If you didn't try to sign in, change your password and tell your super admin.</p>
@@ -223,7 +223,7 @@ It expires in 10 minutes. If you didn't try to sign in, change your password and
 export async function sendTestEmail(to: string) {
   transporter = null; // pick up changed settings
   await sendMail(to, {
-    subject: "Gaba National admin: SMTP test",
+    subject: "Sind Radio House admin: SMTP test",
     text: "SMTP is working. Sign-in codes will be delivered to this inbox.",
     html: '<p style="font-family:Arial,sans-serif">SMTP is working. Sign-in codes will be delivered to this inbox.</p>',
   });

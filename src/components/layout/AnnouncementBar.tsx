@@ -15,16 +15,16 @@ export function AnnouncementBar({ messages, phone, email }: { messages: string[]
   if (!messages.length && !phone && !email) return null;
 
   return (
-    <div className="bg-brand text-white">
+    <div className="bg-navy text-white">
       <div className="container-page grid min-h-9 grid-cols-1 items-center gap-4 py-1.5 text-[11.5px] font-medium sm:text-[12.5px] lg:grid-cols-[1fr_auto_1fr]">
         <div className="hidden items-center gap-4 lg:flex">
           {phone && (
-            <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className="inline-flex items-center gap-1.5 opacity-90 hover:opacity-100">
+            <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className="inline-flex items-center gap-1.5 whitespace-nowrap opacity-90 hover:opacity-100">
               <Icon name="phone" size={13} /> {phone}
             </a>
           )}
           {email && (
-            <a href={`mailto:${email}`} className="inline-flex items-center gap-1.5 opacity-90 hover:opacity-100">
+            <a href={`mailto:${email}`} className="hidden items-center gap-1.5 opacity-90 hover:opacity-100 xl:inline-flex">
               <Icon name="mail" size={13} /> {email}
             </a>
           )}
@@ -37,10 +37,10 @@ export function AnnouncementBar({ messages, phone, email }: { messages: string[]
           <span />
         )}
         <div className="hidden items-center justify-end gap-4 lg:flex">
-          <Link href="/track" className="inline-flex items-center gap-1.5 opacity-90 hover:opacity-100">
+          <Link href="/track" className="inline-flex items-center gap-1.5 whitespace-nowrap opacity-90 hover:opacity-100">
             <Icon name="truck" size={14} /> Track order
           </Link>
-          <Link href="/contact" className="opacity-90 hover:opacity-100">
+          <Link href="/contact" className="whitespace-nowrap opacity-90 hover:opacity-100">
             Help &amp; contact
           </Link>
         </div>

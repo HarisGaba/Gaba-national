@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><defs>
+<radialGradient id="shadow"><stop offset="0" stop-color="#0b1a4a" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf4"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#f4f6fa"/><stop offset="1" stop-color="#b9c1ce"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a47a8"/><stop offset="1" stop-color="#0c1a4c"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fd8"/><stop offset=".5" stop-color="#5b2bd3"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#1f3c99"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs>
+<ellipse cx="500" cy="770" rx="380" ry="24" fill="url(#shadow)"/>
+<rect x="130" y="290" width="740" height="450" rx="30" fill="url(#dark)"/>
+<rect x="170" y="330" width="490" height="370" rx="18" fill="#0c0e13" stroke="#4a505d" stroke-width="4"/>
+<path d="M190 350 L 400 350 L 190 560Z" fill="#fff" opacity=".07"/>
+<rect x="690" y="340" width="140" height="56" rx="10" fill="#05070a"/><text x="760" y="380" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#4ade80" text-anchor="middle" letter-spacing="0" opacity="1"  >12:00</text>
+<rect x="695" y="420" width="60" height="40" rx="8" fill="#2c313c"/><rect x="765" y="420" width="60" height="40" rx="8" fill="#2c313c"/><rect x="695" y="480" width="60" height="40" rx="8" fill="#2c313c"/><rect x="765" y="480" width="60" height="40" rx="8" fill="#2c313c"/><rect x="695" y="540" width="60" height="40" rx="8" fill="#2c313c"/><rect x="765" y="540" width="60" height="40" rx="8" fill="#2c313c"/>
+<circle cx="760" cy="640" r="34" fill="url(#steel)"/>
+<text x="415" y="725" font-family="Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#d5d9e2" text-anchor="middle" letter-spacing="2" opacity="1"  >MICROWAVE</text></svg>

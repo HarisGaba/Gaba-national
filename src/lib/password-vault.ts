@@ -45,9 +45,9 @@ export function openPassword(sealed: string | null | undefined): string | null {
   }
 }
 
-/** Random, easy-to-read password for staff: e.g. "Gne-7kq4-m9xt-2pwz" */
+/** Random, easy-to-read password for staff: e.g. "Srh-7kq4-m9xt-2pwz" */
 export function generatePassword(): string {
   const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
   const block = () => Array.from(randomBytes(4), (b) => alphabet[b % alphabet.length]).join("");
-  return `Gne-${block()}-${block()}-${block()}`;
+  return `Srh-${block()}-${block()}-${block()}`;
 }
