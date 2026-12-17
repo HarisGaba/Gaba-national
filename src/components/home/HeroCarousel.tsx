@@ -41,11 +41,11 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           <div key={s.id} className="relative w-full shrink-0" aria-hidden={i !== index} aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}>
             <Link href={s.ctaHref || "/shop"} tabIndex={i === index ? 0 : -1} className="block" aria-label={s.title || s.ctaLabel || "View offer"}>
               <picture>
-                {s.imageMobile && <source media="(max-width: 640px)" srcSet={s.imageMobile} />}
+                {s.imageMobile && <source media="(max-width: 767px)" srcSet={s.imageMobile} />}
                 <img
                   src={s.imageDesktop}
                   alt={s.title || ""}
-                  className="aspect-[3/2] w-full object-cover sm:aspect-[16/5]"
+                  className="aspect-[3/2] w-full object-cover md:aspect-[16/5]"
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchPriority={i === 0 ? "high" : "auto"}
                 />
@@ -73,25 +73,25 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       {n > 1 && (
-        <>
-          <button onClick={() => go(index - 1)} className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-md hover:bg-white lg:grid" aria-label="Previous slide">
-            <Icon name="chevron-left" size={20} />
+        <div className="flex items-center justify-center gap-4 bg-surface py-2.5">
+          <button onClick={() => go(index - 1)} className="grid h-8 w-8 place-items-center rounded-full border border-line bg-white hover:border-brand" aria-label="Previous slide">
+            <Icon name="chevron-left" size={16} />
           </button>
-          <button onClick={() => go(index + 1)} className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-md hover:bg-white lg:grid" aria-label="Next slide">
-            <Icon name="chevron-right" size={20} />
-          </button>
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
+          <div className="flex gap-2">
             {slides.map((s, i) => (
               <button
                 key={s.id}
                 onClick={() => go(i)}
-                className={cn("h-2 rounded-full transition-all", i === index ? "w-7 bg-brand" : "w-2 bg-white/80 hover:bg-white")}
+                className={cn("h-2 rounded-full transition-all", i === index ? "w-7 bg-brand" : "w-2 bg-ink/25 hover:bg-ink/40")}
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={i === index}
               />
             ))}
           </div>
-        </>
+          <button onClick={() => go(index + 1)} className="grid h-8 w-8 place-items-center rounded-full border border-line bg-white hover:border-brand" aria-label="Next slide">
+            <Icon name="chevron-right" size={16} />
+          </button>
+        </div>
       )}
     </section>
   );
