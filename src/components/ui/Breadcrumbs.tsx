@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { Icon } from "./Icon";
+import { JsonLd } from "./JsonLd";
 
+/** Visible trail plus the matching BreadcrumbList structured data. */
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-xs text-muted">
+      <JsonLd data={breadcrumbJsonLd(items)} />
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <Link href="/" className="hover:text-brand">

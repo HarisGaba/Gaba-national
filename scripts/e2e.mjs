@@ -361,9 +361,12 @@ async function main() {
     const pp = (await anon.req("GET", `/products/${seoProduct.handle}`)).text;
     check("product page uses SEO title + meta description", pp.includes("<title>E2E SEO Title GN Test") && pp.includes("E2E meta description for testing."));
     check("OpenGraph + canonical tags present", /property="og:title"/.test(pp) && /property="og:image"/.test(pp) && /rel="canonical"/.test(pp));
-    const ld = pp.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
-    const ldJson = ld ? JSON.parse(ld[1]) : {};
+    const lds = [...pp.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+    const ldJson = lds.find((x) => x["@type"] === "Product") ?? {};
+    const siteTypes = (lds.find((x) => x["@graph"])?.["@graph"] ?? []).map((x) => x["@type"]);
     check("JSON-LD Product with price in PKR", ldJson["@type"] === "Product" && ldJson.offers?.priceCurrency === "PKR" && ldJson.offers?.price === seoProduct.price);
+    check("JSON-LD BreadcrumbList, Organization and WebSite", lds.some((x) => x["@type"] === "BreadcrumbList") && siteTypes.includes("Organization") && siteTypes.includes("WebSite"));
+    check("exactly one H1 on the product page", (pp.match(/<h1[\s>]/g) || []).length === 1);
     const sitemap = await anon.req("GET", "/sitemap.xml");
     check("sitemap.xml lists products", sitemap.status === 200 && sitemap.text.includes(`/products/${seoProduct.handle}`));
     const robots = await anon.req("GET", "/robots.txt");

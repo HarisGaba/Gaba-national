@@ -42,6 +42,23 @@ const nextConfig: NextConfig = {
     // Every server route reads the site content (settings, products, pages…) from data/*.json.
     "/**": ["./data/*.json"],
   },
+  images: {
+    // Uploads have unique file names, so optimized copies can be kept for a month.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
+    imageSizes: [64, 96, 160, 256],
+  },
+  /** Links from the previous gabanational.net store keep working (and keep their Google ranking). */
+  async redirects() {
+    return [
+      { source: "/collections/all", destination: "/shop", permanent: true },
+      { source: "/collections", destination: "/shop", permanent: true },
+      { source: "/products", destination: "/shop", permanent: true },
+      { source: "/collections/:category/products/:handle", destination: "/products/:handle", permanent: true },
+      { source: "/blogs/:blog", destination: "/blog", permanent: true },
+      { source: "/blogs/:blog/:slug", destination: "/blog/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

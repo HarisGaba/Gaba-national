@@ -64,12 +64,6 @@ export const IMAGE_SIZES = {
     hint: "Transparent PNG, shown at about 300 × 72.",
     aspect: "aspect-[600/144]",
   },
-  brandLogo: {
-    w: 400,
-    h: 160,
-    hint: "Transparent PNG (5:2). Optional: without it the brand name is shown in its colour.",
-    aspect: "aspect-[5/2]",
-  },
   blogCover: {
     w: 1200,
     h: 675,

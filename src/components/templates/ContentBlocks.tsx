@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import type { ContentBlock } from "@/types/catalog";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { cn, isExternal } from "@/lib/utils";
 
 /** Inline formatting: **bold**, *italic*, [link](url). Rendered as React elements only (no raw HTML). */
@@ -82,7 +83,7 @@ export function ContentBlocks({ blocks, className }: { blocks: ContentBlock[]; c
           case "image":
             return (
               <figure key={b.id}>
-                <img src={b.src} alt={b.alt || ""} loading="lazy" className="w-full rounded-xl border border-line object-cover" />
+                <SmartImage src={b.src ?? ""} alt={b.alt || b.caption || ""} sizes="(max-width: 767px) 100vw, 768px" width={1200} height={800} className="h-auto w-full rounded-xl border border-line object-cover" />
                 {b.caption && <figcaption className="mt-2 text-center text-xs text-muted">{b.caption}</figcaption>}
               </figure>
             );

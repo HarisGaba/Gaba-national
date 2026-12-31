@@ -12,7 +12,6 @@ export async function GET() {
     handle: p.handle,
     title: p.title,
     model: p.model,
-    brand: p.vendor,
     price: p.price,
     image: p.images[0]?.src ?? null,
     categoryNames: p.categories.map((c) => names[c]).filter(Boolean),

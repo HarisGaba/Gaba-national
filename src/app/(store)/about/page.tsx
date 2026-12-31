@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { getCategories, getFaqs, getPosts, getProducts, getSections, getSettings, getTestimonials } from "@/lib/content";
 import { TemplateSections } from "@/components/templates/TemplateSections";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "About us" };
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings();
+  return pageMetadata({ title: `About ${s.brand.name}`, description: s.footer.about, path: "/about", siteName: s.brand.name });
+}
 
 /** /about: the "About Us Page" sections from /admin → Page Builder. */
 export default async function AboutPage() {
@@ -17,7 +21,7 @@ export default async function AboutPage() {
   ]);
   return (
     <div className="pb-8">
-      <TemplateSections sections={sections} ctx={{ settings, categories, products, posts, faqs, testimonials }} />
+      <TemplateSections sections={sections} ctx={{ settings, categories, products, posts, faqs, testimonials, fallbackHeading: `About ${settings.brand.name}` }} />
     </div>
   );
 }

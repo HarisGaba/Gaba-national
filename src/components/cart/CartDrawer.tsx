@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { formatPrice } from "@/lib/utils";
 import { useEscape, useScrollLock, useStore } from "./StoreProvider";
 
@@ -41,9 +42,9 @@ export function CartDrawer() {
                 <li key={l.key} className="flex gap-3 py-4">
                   <Link href={`/products/${l.handle}`} onClick={closeCart} className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-surface p-1">
                     {l.image ? (
-                      <img src={l.image} alt="" className="h-full w-full object-contain" />
+                      <SmartImage src={l.image} alt={l.title} sizes="80px" width={160} height={160} className="h-full w-full object-contain" />
                     ) : (
-                      <span className="px-1 text-center font-display text-[10px] font-bold leading-tight text-ink-soft">{l.model || "SRH"}</span>
+                      <span className="px-1 text-center font-display text-[10px] font-bold leading-tight text-ink-soft">{l.model || "GNE"}</span>
                     )}
                   </Link>
                   <div className="min-w-0 flex-1">

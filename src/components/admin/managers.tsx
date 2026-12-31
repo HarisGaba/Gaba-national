@@ -23,7 +23,7 @@ const heroConfig: CrudConfig<HeroSlide> = {
     <>
       <ImageField label="Desktop banner" value={draft.imageDesktop} onChange={(v) => set({ imageDesktop: v })} size="heroDesktop" />
       <ImageField label="Mobile banner (optional)" value={draft.imageMobile} onChange={(v) => set({ imageMobile: v })} size="heroMobile" />
-      <TextInput label="Headline" value={draft.title} onChange={(v) => set({ title: v })} placeholder="e.g. Solar Panels at Best Prices" />
+      <TextInput label="Headline" value={draft.title} onChange={(v) => set({ title: v })} placeholder="e.g. Infrared Cooker GN-146" />
       <TextArea label="Subtext" rows={2} value={draft.subtitle} onChange={(v) => set({ subtitle: v })} />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextInput label="Button label" value={draft.ctaLabel} onChange={(v) => set({ ctaLabel: v })} />

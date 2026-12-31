@@ -22,8 +22,6 @@ interface StoreContextValue {
   closeQuickView: () => void;
   categoryIcons: Record<string, string>;
   phone?: string;
-  /** WhatsApp number used by "Ask for price" buttons */
-  whatsapp?: string;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -33,12 +31,10 @@ export function StoreProvider({
   children,
   categoryIcons,
   phone,
-  whatsapp,
 }: {
   children: React.ReactNode;
   categoryIcons: Record<string, string>;
   phone?: string;
-  whatsapp?: string;
 }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -142,9 +138,8 @@ export function StoreProvider({
       closeQuickView: () => setQuickView(null),
       categoryIcons,
       phone,
-      whatsapp,
     }),
-    [lines, hydrated, add, setQuantity, cartOpen, quickView, categoryIcons, phone, whatsapp],
+    [lines, hydrated, add, setQuantity, cartOpen, quickView, categoryIcons, phone],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

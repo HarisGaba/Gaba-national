@@ -34,7 +34,3 @@ export function toCardProduct(p: Product): Product {
 }
 
 export const toCardProducts = (list: Product[]): Product[] => list.map(toCardProduct);
-
-/** Even lighter, for long filterable lists (shop, brand and category pages). */
-export const toListProducts = (list: Product[]): Product[] =>
-  list.map((p) => ({ ...toCardProduct(p), description: null, specs: [], images: p.images.slice(0, 2), tags: p.tags.slice(0, 4) }));

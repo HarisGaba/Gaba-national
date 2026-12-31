@@ -8,10 +8,9 @@ import { Icon } from "@/components/ui/Icon";
 import { discountPercent, extractModel, formatPrice, slugify } from "@/lib/utils";
 import { api, ImageField, ImageSizeNote, move, Panel, ReorderButtons, Select, TextArea, TextInput, Toggle, uploadImage, useAdminUi } from "./ui";
 import { IMAGE_SIZES, readImageSize, sizeWarning } from "@/lib/image-sizes";
+import { productTitle } from "@/lib/seo";
 
-const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL || "https://yourstore.pk").replace(/^https?:\/\//, "").replace(/\/$/, "");
-
-export function ProductForm({ initial, categories, brands = [] }: { initial: Product; categories: Category[]; brands?: string[] }) {
+export function ProductForm({ initial, categories }: { initial: Product; categories: Category[] }) {
   const router = useRouter();
   const { toast, confirm } = useAdminUi();
   const isNew = !initial.id;
@@ -89,6 +88,10 @@ export function ProductForm({ initial, categories, brands = [] }: { initial: Pro
     set({ categories: p.categories.includes(slug) ? p.categories.filter((c) => c !== slug) : [...p.categories, slug] });
   }
 
+  // Same rule as the storefront: the brand is added only when the title doesn't have it.
+  const baseTitle = productTitle({ seoTitle: p.seoTitle, title: p.title || "Product title" });
+  const googleTitle = baseTitle.includes("Gaba National") ? baseTitle : `${baseTitle} | Gaba National`;
+
   return (
     <div>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -129,10 +132,10 @@ export function ProductForm({ initial, categories, brands = [] }: { initial: Pro
                   ...(!p.model || p.model === extractModel(p.title) ? { model: extractModel(v) ?? p.model } : {}),
                 })
               }
-              placeholder="e.g. Longi Hi-MO 585W N-Type Bifacial Solar Panel"
+              placeholder="e.g. Gaba National 3 in 1 Blender and Grinder GN-8324"
             />
             <div className="grid gap-4 sm:grid-cols-2">
-              <TextInput label="Model code" value={p.model} onChange={(v) => set({ model: v })} placeholder="e.g. LR5-72HTH-585M" hint="Detected from the title automatically." />
+              <TextInput label="Model code" value={p.model} onChange={(v) => set({ model: v })} placeholder="GN-8324" hint="Detected from the title automatically." />
               <TextInput
                 label="URL handle"
                 value={p.handle}
@@ -143,25 +146,15 @@ export function ProductForm({ initial, categories, brands = [] }: { initial: Pro
                 hint={`/products/${p.handle || "…"}`}
               />
             </div>
-            <label className="block">
-              <span className="field-label">Brand</span>
-              <input list="brand-options" value={p.vendor} onChange={(e) => set({ vendor: e.target.value })} placeholder="Choose or type a brand" className="field-input" />
-              <datalist id="brand-options">
-                {brands.map((b) => (
-                  <option key={b} value={b} />
-                ))}
-              </datalist>
-              <span className="field-hint block">The product appears on that brand&apos;s page and in the shop&apos;s brand filter. Manage the brand list in Site &amp; Checkout → Brands.</span>
-            </label>
             <TextArea label="Description" rows={6} value={p.description} onChange={(v) => set({ description: v })} />
           </Panel>
 
           <Panel title="Search engine (SEO)" description="How this product looks on Google and when shared on Facebook/WhatsApp. Leave empty to generate from the title and description.">
             <div className="rounded-lg border border-line bg-white p-4" aria-label="Google preview">
-              <p className="truncate text-xs text-emerald-800">{SITE_HOST} › products › {p.handle || "…"}</p>
-              <p className="mt-0.5 line-clamp-1 text-lg text-[#1a0dab]">{(p.seoTitle || `${p.title || "Product title"} Price in Pakistan`) + " | Sind Radio House"}</p>
+              <p className="truncate text-xs text-emerald-800">gabanational.net › products › {p.handle || "…"}</p>
+              <p className="mt-0.5 line-clamp-1 text-lg text-[#1a0dab]">{googleTitle}</p>
               <p className="mt-0.5 line-clamp-2 text-sm text-ink-soft">
-                {p.seoDescription || (p.description || "").replace(/\s+/g, " ").slice(0, 155) || "Buy at the best price in Pakistan from Sind Radio House, Karachi. Genuine products with official warranty."}
+                {p.seoDescription || (p.description || "").replace(/\s+/g, " ").slice(0, 155) || "Buy at the best price in Pakistan from Gaba National. Official warranty, delivery nationwide."}
               </p>
             </div>
             <TextInput

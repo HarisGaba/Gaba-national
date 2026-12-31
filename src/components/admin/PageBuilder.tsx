@@ -33,8 +33,6 @@ function defaultConfig(type: SectionType, categories: Category[]): PageSection["
   switch (type) {
     case "products":
       return { source: "bestSeller", layout: "rail", limit: 12, viewAllHref: "" };
-    case "brands":
-      return { limit: 12 };
     case "guides":
     case "related_posts":
       return { limit: 3 };
@@ -145,7 +143,7 @@ export function PageBuilder({
     <div>
       <PageHeader title="Page Builder" description="Choose a page, then add, reorder, show/hide or edit its sections. Changes go live as soon as they're saved." />
 
-      {/* Shopify-style page selector */}
+      {/* Page selector */}
       <div className="sticky top-14 z-20 -mx-4 mb-5 border-y border-line bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <label className="flex min-w-0 flex-1 items-center gap-3">
@@ -377,7 +375,7 @@ function SectionForm({ page, draft, set, categories }: { page: PageKey; draft: P
             <Select label="Layout" value={c.layout ?? "grid"} onChange={(layout) => setC({ layout })} options={Object.entries(LAYOUT_LABEL).map(([value, label]) => ({ value: value as keyof typeof LAYOUT_LABEL, label }))} />
             <TextInput label="Max products" type="number" min={1} max={48} value={c.limit ?? 10} onChange={(v) => setC({ limit: Number(v) })} />
           </div>
-          <TextInput label='"View all" link' value={c.viewAllHref} onChange={(v) => setC({ viewAllHref: v })} placeholder="/collections/solar-panels" hint="Leave empty to hide the link." />
+          <TextInput label='"View all" link' value={c.viewAllHref} onChange={(v) => setC({ viewAllHref: v })} placeholder="/collections/kitchen-appliances" hint="Leave empty to hide the link." />
           <Toggle label="Show the feature banner beside the products" hint="Uses the banner set in Hero & Promo Bar." checked={Boolean(c.showBanner)} onChange={(v) => setC({ showBanner: v })} />
         </>
       )}
