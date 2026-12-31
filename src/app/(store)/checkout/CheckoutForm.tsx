@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/components/cart/StoreProvider";
 import { Icon } from "@/components/ui/Icon";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { cn, formatPrice } from "@/lib/utils";
 import { cartId, collect, contentId, pixel, resetCartId } from "@/lib/track-client";
 import type { PaymentMethod } from "@/types/catalog";
@@ -189,7 +190,7 @@ export function CheckoutForm({ methods, hasCoupons }: { methods: { id: PaymentMe
               <li key={i} className="flex gap-3 py-3">
                 <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded border border-line bg-white p-1">
                   {l.image ? (
-                    <img src={l.image} alt="" className="h-full w-full object-contain" />
+                    <SmartImage src={l.image} alt={l.title} sizes="64px" width={160} height={160} className="h-full w-full object-contain" />
                   ) : (
                     <Icon name="box" size={18} className="text-muted" />
                   )}

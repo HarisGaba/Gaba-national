@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Product } from "@/types/catalog";
 import { Icon } from "@/components/ui/Icon";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { useStore } from "@/components/cart/StoreProvider";
 import { cn } from "@/lib/utils";
 
@@ -15,11 +16,14 @@ export function ProductMedia({
   index = 0,
   className,
   sizes = "md",
+  priority = false,
 }: {
   product: Pick<Product, "images" | "title" | "model" | "categories">;
   index?: number;
   className?: string;
   sizes?: "sm" | "md" | "lg";
+  /** Load first: the main picture of a product page */
+  priority?: boolean;
 }) {
   const { categoryIcons } = useStore();
   const [failed, setFailed] = useState(false);
@@ -27,11 +31,13 @@ export function ProductMedia({
 
   if (img && !failed) {
     return (
-      <img
+      <SmartImage
         src={img.src}
         alt={img.alt || product.title}
-        loading="lazy"
-        decoding="async"
+        sizes={sizes === "lg" ? "(max-width: 1023px) 92vw, 600px" : sizes === "sm" ? "80px" : "(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 220px"}
+        width={img.width || 800}
+        height={img.height || 800}
+        priority={priority}
         onError={() => setFailed(true)}
         className={cn("h-full w-full object-contain", className)}
       />

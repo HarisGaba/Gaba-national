@@ -333,7 +333,7 @@ export function ImageField({
 /** "Recommended size" note under an upload button. */
 export function ImageSizeNote({ spec }: { spec: (typeof IMAGE_SIZES)[ImageSizeKey] }) {
   return (
-    <p className="flex items-start gap-1.5 rounded-md bg-brand-soft px-2.5 py-1.5 text-xs text-brand-dark">
+    <p className="flex items-start gap-1.5 rounded-md bg-surface px-2.5 py-1.5 text-xs text-ink-soft">
       <Icon name="image" size={14} className="mt-px shrink-0" />
       <span>
         <strong>Recommended size: {spec.w} × {spec.h} px.</strong> {spec.hint}

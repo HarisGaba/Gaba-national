@@ -80,8 +80,7 @@ export class JsonFileStore implements ContentStore {
   async getSettings(): Promise<SiteSettings> {
     const s = await this.read<SiteSettings | null>("settings", null);
     if (!s) throw new StoreError("data/settings.json is missing", 500);
-    // Older data files have no brand list.
-    return { ...s, brands: Array.isArray(s.brands) ? s.brands : [] };
+    return s;
   }
 
   async saveSettings(settings: SiteSettings) {

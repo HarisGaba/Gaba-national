@@ -7,7 +7,7 @@ export function blankProduct(): Product {
     handle: "",
     title: "",
     model: "",
-    vendor: "",
+    vendor: "Gaba National",
     productType: null,
     categories: [],
     price: 0,

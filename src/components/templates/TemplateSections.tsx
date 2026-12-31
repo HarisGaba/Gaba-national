@@ -5,7 +5,6 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { CategoryCards, CategoryStrip, categoryImage, CommunityStrip, PostGrid, ReviewsStrip, RichTextSection, SectionHeader, UspStrip } from "@/components/home/Sections";
 import { ProductGrid, ProductRail, TabbedProducts } from "@/components/home/ProductCollections";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
-import { BrandsStrip } from "@/components/home/Brands";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PurchasePanel } from "@/components/product/PurchasePanel";
@@ -16,8 +15,12 @@ import { Icon } from "@/components/ui/Icon";
 import { Markdown } from "@/components/ui/Markdown";
 import { ContentBlocks } from "./ContentBlocks";
 import { ContactForm } from "./ContactForm";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { ArtDirectedImage } from "@/components/ui/ArtDirectedImage";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { cn, waLink } from "@/lib/utils";
-import { toCardProducts, toListProducts } from "@/lib/product-card";
+import { faqJsonLd } from "@/lib/seo";
+import { toCardProducts } from "@/lib/product-card";
 
 /**
  * One renderer for every page built in /admin → Page Builder.
@@ -36,23 +39,35 @@ export interface TemplateContext {
   category?: Category;
   post?: Post;
   searchParams?: Record<string, string | undefined>;
+  /** Hidden <h1> used when the page has no visible "Page header" section */
+  fallbackHeading?: string;
 }
 
 const USP_ICONS = ["truck", "bolt", "shield", "headset", "star", "sparkle"];
 
+/** Pages whose main heading comes from their first "Page header" section. */
+const HEADER_PAGES = ["about", "contact", "blog"];
+
 export function TemplateSections({ sections, ctx }: { sections: PageSection[]; ctx: TemplateContext }) {
+  // One <h1> per page, whatever the admin adds in the Page Builder: on the other pages
+  // the product, category, post or home title is the <h1> and page headers become <h2>.
+  const h1Id = sections.find((s) => s.type === "page_hero" && HEADER_PAGES.includes(s.page))?.id;
+  // FAQ structured data may appear only once per page.
+  const faqId = sections.find((s) => s.type === "faqs")?.id;
   return (
     <>
+      {ctx.faqs?.length && faqId ? <JsonLd data={faqJsonLd(ctx.faqs)} /> : null}
+      {!h1Id && ctx.fallbackHeading && <h1 className="sr-only">{ctx.fallbackHeading}</h1>}
       {sections.map((s) => (
         <div key={s.id} data-section={s.type} data-section-id={s.id}>
-          {renderSection(s, ctx)}
+          {renderSection(s, ctx, s.id === h1Id)}
         </div>
       ))}
     </>
   );
 }
 
-function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
+function renderSection(s: PageSection, ctx: TemplateContext, isH1: boolean): React.ReactNode {
   const { settings, categories, products } = ctx;
   const c = s.config;
   switch (s.type) {
@@ -98,24 +113,20 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       ) : null;
     case "newsletter":
       return <Newsletter title={settings.newsletter.title} text={settings.newsletter.text} />;
-    case "brands":
-      return <BrandsStrip title={s.title} subtitle={s.subtitle} brands={settings.brands.slice(0, c.limit ?? 12)} products={products} />;
 
     /* ---------- any page ---------- */
-    case "page_hero":
+    case "page_hero": {
+      const Heading = isH1 ? "h1" : "h2";
       return (
-        <section className={cn("relative overflow-hidden", c.image ? "bg-navy text-white" : "bg-gradient-to-br from-navy via-brand-dark to-brand text-white")}>
-          {c.image ? (
-            <img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
-          ) : (
-            <span className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky/25 blur-3xl" aria-hidden="true" />
-          )}
+        <section className={cn("relative overflow-hidden", c.image ? "bg-ink text-white" : "border-b border-line bg-gradient-to-r from-surface to-white")}>
+          {c.image && <SmartImage src={c.image} alt="" sizes="100vw" width={1920} height={600} priority={isH1} className="absolute inset-0 h-full w-full object-cover opacity-45" />}
           <div className="container-page relative py-12 sm:py-16">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{s.title}</h1>
-            {c.text && <p className="mt-3 max-w-2xl text-base text-white/85 sm:text-lg">{c.text}</p>}
+            <Heading className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{s.title}</Heading>
+            {c.text && <p className={cn("mt-3 max-w-2xl text-base sm:text-lg", c.image ? "text-white/85" : "text-ink-soft")}>{c.text}</p>}
           </div>
         </section>
       );
+    }
     case "content":
       return (
         <section className="container-page pt-10 sm:pt-12">
@@ -129,7 +140,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       return c.image ? (
         <section className="container-page pt-12 sm:pt-14">
           <div className="grid items-center gap-8 md:grid-cols-2">
-            <img src={c.image} alt="" loading="lazy" className={cn("w-full rounded-2xl border border-line object-cover", c.imageSide === "right" && "md:order-last")} />
+            <SmartImage src={c.image} alt={c.alt || s.title} sizes="(max-width: 767px) 100vw, 640px" width={1200} height={900} className={cn("h-auto w-full rounded-2xl border border-line object-cover", c.imageSide === "right" && "md:order-last")} />
             <div>
               {s.title && <h2 className="mb-4 font-display text-2xl font-extrabold">{s.title}</h2>}
               <ContentBlocks blocks={c.blocks ?? []} />
@@ -145,7 +156,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       const items = c.items?.length ? c.items : settings.usps.slice(0, 4).map((u, i) => ({ icon: USP_ICONS[i % USP_ICONS.length], title: u.title, text: u.text }));
       return items.length ? (
         <section className="container-page pt-8">
-          <ul className="grid gap-3 rounded-2xl border border-line bg-surface p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-3 rounded-xl bg-surface p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
             {items.map((u) => (
               <li key={u.title} className="flex items-start gap-2.5">
                 <Icon name={u.icon} size={18} className="mt-0.5 shrink-0 text-brand" />
@@ -163,7 +174,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       const text = ctx.product?.overrides?.warrantyText || c.text;
       return text ? (
         <section className="container-page pt-6">
-          <div className="flex items-start gap-3 rounded-xl border border-brand/15 bg-brand-soft px-4 py-3 text-sm text-brand-dark">
+          <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
             <Icon name="shield" size={20} className="mt-0.5 shrink-0" />
             <span>
               <strong className="block">{s.title || "Official warranty"}</strong>
@@ -232,11 +243,11 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
       const parent = cat.parent ? categories.find((x) => x.slug === cat.parent) : undefined;
       const children = categories.filter((x) => x.parent === cat.slug);
       return (
-        <div className="border-b border-line bg-surface bg-brand-wash">
-          <div className="container-page flex items-center gap-6 py-8 sm:py-10">
+        <div className="border-b border-line bg-gradient-to-r from-surface to-white">
+          <div className="container-page flex items-center gap-6 py-8">
             <div className="min-w-0 flex-1">
               <Breadcrumbs items={[...(parent ? [{ label: parent.name, href: `/collections/${parent.slug}` }] : []), { label: cat.name }]} />
-              <h1 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-4xl">{cat.name}</h1>
+              <h1 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-wide sm:text-4xl">{cat.name}</h1>
               {cat.blurb && <p className="mt-2 max-w-xl text-sm text-ink-soft">{cat.blurb}</p>}
               {children.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -249,8 +260,8 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
               )}
             </div>
             {c.showImage !== false && (
-              <span className="hidden h-32 w-32 shrink-0 place-items-center overflow-hidden rounded-2xl border border-line bg-white shadow-sm sm:grid">
-                {cat.image ? <img src={cat.image} alt="" className="h-full w-full object-contain p-2" /> : <Icon name={cat.icon} size={56} strokeWidth={1.2} className="text-brand" />}
+              <span className="hidden h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-2xl border border-line bg-white sm:grid">
+                {cat.image ? <SmartImage src={cat.image} alt={`Gaba National ${cat.name}`} sizes="112px" width={300} height={300} className="h-full w-full object-contain p-2" /> : <Icon name={cat.icon} size={56} strokeWidth={1.2} className="text-brand" />}
               </span>
             )}
           </div>
@@ -267,10 +278,10 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
         <div className="container-page py-8">
           {items.length ? (
             <ShopView
-              products={toListProducts(items)}
+              products={toCardProducts(items)}
               tabs={children.map((x) => ({ slug: x.slug, name: x.name, family: categoryFamily(x.slug, categories) }))}
               categoryNames={Object.fromEntries(categories.map((x) => [x.slug, x.name]))}
-              initial={{ q: sp.q, category: sp.category, sort: sp.sort ?? c.sort, brand: sp.brand }}
+              initial={{ q: sp.q, category: sp.category, sort: sp.sort ?? c.sort }}
             />
           ) : (
             <div className="rounded-xl border border-dashed border-line py-16 text-center">
@@ -327,7 +338,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
             {ct.address && (
               <div className="card p-5">
                 <Icon name="pin" size={22} className="text-brand" />
-                <h3 className="mt-3 font-bold">Visit our shop</h3>
+                <h3 className="mt-3 font-bold">Head office</h3>
                 <p className="text-sm text-ink-soft">{ct.address}</p>
               </div>
             )}
@@ -400,7 +411,7 @@ function renderSection(s: PageSection, ctx: TemplateContext): React.ReactNode {
           )}
           <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{post.title}</h1>
           {post.excerpt && <p className="mt-4 text-lg text-ink-soft">{post.excerpt}</p>}
-          {c.showCover !== false && post.cover && <img src={post.cover} alt="" className="mt-8 w-full rounded-2xl border border-line object-cover" />}
+          {c.showCover !== false && post.cover && <SmartImage src={post.cover} alt={post.title} sizes="(max-width: 767px) 100vw, 768px" width={1200} height={675} priority className="mt-8 h-auto w-full rounded-2xl border border-line object-cover" />}
         </header>
       );
     }
@@ -430,10 +441,7 @@ function BannerImage({ image, mobileImage, href, alt }: { image: string; mobileI
   return (
     <section className="container-page pt-12 sm:pt-14">
       <Link href={href || "/shop"} className="block overflow-hidden rounded-xl">
-        <picture>
-          {mobileImage && <source media="(max-width: 640px)" srcSet={mobileImage} />}
-          <img src={image} alt={alt || ""} loading="lazy" className="w-full object-cover" />
-        </picture>
+        <ArtDirectedImage desktop={image} mobile={mobileImage} alt={alt || "Gaba National offer"} width={1600} height={400} breakpoint={640} className="h-auto w-full object-cover" />
       </Link>
     </section>
   );
@@ -447,16 +455,13 @@ function ProductMain({ product, buyBoxLeft }: { product: Product; buyBoxLeft: bo
           <ProductGallery product={product} />
         </div>
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            {product.vendor && <span className="inline-flex rounded-md bg-brand-soft px-2 py-1 font-display text-xs font-bold uppercase tracking-widest text-brand">{product.vendor}</span>}
-            {product.model && <p className="inline-flex rounded-md bg-navy px-2 py-1 font-display text-xs font-bold tracking-widest text-white">MODEL {product.model}</p>}
-          </div>
+          {product.model && <p className="inline-flex rounded bg-ink px-2 py-1 font-display text-xs font-bold tracking-widest text-white">MODEL {product.model}</p>}
           <h1 className="mt-3 font-display text-2xl font-bold leading-tight sm:text-3xl">{product.title}</h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
             <span className={product.available ? "text-green-700" : "text-muted"}>● {product.available ? "In stock" : "Out of stock"}</span>
             {product.overrides?.badge && <span className="rounded bg-brand px-2 py-0.5 text-white">{product.overrides.badge}</span>}
             {product.flags.bestSeller && <span className="rounded bg-brand/10 px-2 py-0.5 text-brand">Best Seller</span>}
-            {product.flags.newArrival && <span className="rounded bg-sky/15 px-2 py-0.5 text-brand-dark">New Arrival</span>}
+            {product.flags.newArrival && <span className="rounded bg-ink/10 px-2 py-0.5">New Arrival</span>}
           </div>
           <div className="mt-6 border-t border-line pt-6">
             <PurchasePanel product={product} />
@@ -483,16 +488,11 @@ function pickProducts(section: PageSection, products: Product[], categories: Cat
   }
 }
 
-/** Homepage rows lead with in-stock, highlighted, priced products. */
-function rowRank(p: Product): number {
-  return (p.available ? 8 : 0) + (p.flags.bestSeller || p.flags.featured || p.flags.newArrival ? 4 : 0) + (p.price > 0 ? 2 : 0) + (p.images.length ? 1 : 0);
-}
-
 function ProductsSection({ section, products, categories, banner }: { section: PageSection; products: Product[]; categories: Category[]; banner?: { image: string; href: string; alt: string } }) {
   // In-stock first, so rows lead with things people can buy.
   const items = toCardProducts(
     pickProducts(section, products, categories)
-      .sort((a, b) => rowRank(b) - rowRank(a))
+      .sort((a, b) => Number(b.available) - Number(a.available))
       .slice(0, section.config.limit ?? 10),
   );
   if (!items.length) return null;
@@ -503,7 +503,7 @@ function ProductsSection({ section, products, categories, banner }: { section: P
     body = (
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <Link href={banner.href} className="group hidden overflow-hidden rounded-xl bg-ink sm:block">
-          <img src={banner.image} alt={banner.alt} loading="lazy" className="h-full max-h-[640px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] lg:max-h-none" />
+          <SmartImage src={banner.image} alt={banner.alt} sizes="(max-width: 1023px) 100vw, 420px" width={725} height={800} className="h-full max-h-[640px] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] lg:max-h-none" />
         </Link>
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
           {items.map((p) => (
@@ -515,11 +515,11 @@ function ProductsSection({ section, products, categories, banner }: { section: P
       </div>
     );
   } else if (section.config.layout === "rail") {
-    body = <ProductRail products={toCardProducts(items)} viewAllHref={viewAll} />;
+    body = <ProductRail products={items} viewAllHref={viewAll} />;
   } else if (section.config.layout === "tabs") {
-    body = <TabbedProducts products={toCardProducts(items)} tabs={categories.filter((x) => x.icon !== "sale").map((x) => ({ slug: x.slug, name: x.name }))} />;
+    body = <TabbedProducts products={items} tabs={categories.filter((x) => x.icon !== "sale").map((x) => ({ slug: x.slug, name: x.name }))} />;
   } else {
-    body = <ProductGrid products={toCardProducts(items)} />;
+    body = <ProductGrid products={items} />;
   }
   return (
     <section className="container-page pt-12 sm:pt-14">

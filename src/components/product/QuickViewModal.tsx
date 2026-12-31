@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { useEscape, useScrollLock, useStore } from "@/components/cart/StoreProvider";
 import { ProductMedia } from "./ProductMedia";
 import { PurchasePanel } from "./PurchasePanel";
@@ -39,7 +40,7 @@ function QuickViewBody({ product, close: closeQuickView }: { product: Product; c
                     onClick={() => setImageIndex(i)}
                     className={cn("h-16 w-16 shrink-0 rounded-md border p-1", i === imageIndex ? "border-ink" : "border-line")}
                   >
-                    <img src={img.src} alt="" className="h-full w-full object-contain" />
+                    <SmartImage src={img.src} alt={`${product.title}, view ${i + 1}`} sizes="64px" width={160} height={160} className="h-full w-full object-contain" />
                   </button>
                 ))}
               </div>
