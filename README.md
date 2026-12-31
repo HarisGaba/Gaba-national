@@ -173,7 +173,7 @@ Credentials go in `LEOPARDS_API_KEY` / `LEOPARDS_API_PASSWORD` (preferred), or u
 
 ## Testing the main workflows
 
-Start the server, then run `npm run test:e2e` (set `E2E_BASE=http://localhost:3100` if it isn't on port 3000). It signs in with `ADMIN_EMAIL` and needs `ADMIN_OTP_DEV_OUTBOX=true` in `.env.local` (to read sign-in codes). The suite runs **174 checks**:
+Start the server, then run `npm run test:e2e` (set `E2E_BASE=http://localhost:3100` if it isn't on port 3000). It signs in with `ADMIN_EMAIL` and needs `ADMIN_OTP_DEV_OUTBOX=true` in `.env.local` (to read sign-in codes). The suite runs **178 checks**:
 
 - **The store is standalone:** no Shopify links, IDs or images anywhere, all pages render, and images are self-hosted.
 - **The Page Builder:** moves New Arrivals between Best Sellers and Featured, and checks that hiding a section and renaming one take effect. Your own layout is restored afterwards.

@@ -11,9 +11,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   // Middleware checks the cookie signature; this checks the user still exists, is active and the session is current.
   const user = await getSessionUser();
   if (!user) redirect("/admin/login");
-  const [settings, orders] = await Promise.all([store.getSettings(), store.list("orders")]);
+  const [settings, orders, messages] = await Promise.all([store.getSettings(), store.list("orders"), store.list("messages")]);
   return (
-    <AdminShell brandName={settings.brand.name} user={publicUser(user)} pendingOrders={orders.filter((o) => o.status === "pending").length}>
+    <AdminShell
+      brandName={settings.brand.name}
+      user={publicUser(user)}
+      pendingOrders={orders.filter((o) => o.status === "pending").length}
+      newMessages={messages.filter((m) => m.status === "new").length}
+    >
       {children}
     </AdminShell>
   );

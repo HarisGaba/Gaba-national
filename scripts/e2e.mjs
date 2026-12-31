@@ -271,6 +271,10 @@ async function main() {
     check("API: site settings → 403", (await staff.req("PUT", "/api/admin/settings", {})).status === 403);
     check("API: reorder sections → 403", (await staff.req("PATCH", "/api/admin/sections", { ids: [] })).status === 403);
     check("API: create user → 403", (await staff.req("POST", "/api/admin/users", { username: "x-hacker", permissions: ["orders"], password: pw })).status === 403);
+    const hits = async (who, q) => (await who.req("GET", `/api/admin/search?q=${encodeURIComponent(q)}`)).json || [];
+    check("admin search finds products and orders", (await hits(admin, product.title)).some((h) => h.kind === "product") && (await hits(admin, number)).some((h) => h.label === number));
+    check("admin search hides products from staff without access", (await hits(staff, product.title)).every((h) => h.kind !== "product") && (await hits(staff, number)).some((h) => h.kind === "order"));
+    check("admin search needs a sign-in", (await new Client().req("GET", "/api/admin/search?q=gaba")).status === 401);
     const page = await staff.req("GET", "/admin/products");
     check("UI: /admin/products redirects to No access", page.status === 307 && page.location.includes("/admin/forbidden"), page.location);
     const dash = await staff.req("GET", "/admin/orders");
@@ -445,6 +449,8 @@ async function main() {
     const summary = (await admin.req("GET", "/api/admin/analytics?days=1")).json;
     check("dashboard counts sessions by channel/source/campaign", summary.byChannel.some((c) => c.key === "ads") && summary.byCampaign.some((c) => c.key === "e2e-sale") && summary.bySource.some((c) => c.key.startsWith("facebook")));
     check("dashboard reports orders, revenue and cities", summary.orders >= 1 && summary.revenue > 0 && summary.byCity.some((c) => c.key === "Karachi" && c.orders >= 1));
+    const sum = (list, key) => list.reduce((n, d) => n + d[key], 0);
+    check("sales breakdown adds up to total sales", summary.net + summary.shipping === summary.revenue && sum(summary.daily, "revenue") === summary.revenue && sum(summary.salesByChannel, "value") === summary.revenue);
     const customers = await admin.req("GET", "/api/admin/customers/export?format=full");
     check("customer CSV lists order customers", customers.text.includes("E2E Buyer") && customers.text.includes(PHONE_G));
     check("staff without analytics permission can't export carts", (await new Client().req("GET", "/api/admin/carts/export")).status === 401);

@@ -76,3 +76,47 @@
 @utility card {
   @apply rounded-lg border border-line bg-white;
 }
+
+/* Admin panel look: soft grey canvas, borderless white cards, compact controls.
+   Scoped to .admin-ui, so the storefront is untouched. */
+.admin-ui {
+  --color-muted: #616166;
+  --color-surface: #f6f6f7;
+  --color-line: #e3e3e5;
+  --admin-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.07);
+  font-feature-settings: "cv11", "ss03";
+}
+.admin-ui .card {
+  border-radius: 12px;
+  box-shadow: var(--admin-shadow);
+}
+.admin-ui .card:not([class*="border-amber"]) {
+  border-color: transparent;
+}
+.admin-ui a.card:hover {
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.09), 0 4px 12px rgb(0 0 0 / 0.08);
+}
+.admin-ui :is(.btn-brand, .btn-dark, .btn-outline) {
+  border-radius: 8px;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
+}
+.admin-ui .btn-brand {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.16);
+}
+.admin-ui .field-input {
+  border-radius: 8px;
+  border-color: #cfcfd3;
+}
+.admin-ui .field-input:focus {
+  border-color: var(--color-ink);
+}
+.admin-ui .field-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.admin-ui :is(thead, th) {
+  letter-spacing: 0;
+  text-transform: none;
+}

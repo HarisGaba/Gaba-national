@@ -294,17 +294,41 @@ export async function getCartLeads(days: number): Promise<CartLead[]> {
 
 /* ---------------- dashboard summary ---------------- */
 
-export interface Summary {
-  days: number;
+export interface DayPoint {
+  day: string;
+  sessions: number;
+  orders: number;
+  revenue: number;
+}
+
+/** Headline figures for one period; the dashboard shows this period next to the one before it. */
+export interface PeriodTotals {
   sessions: number;
   visitors: number;
   pageviews: number;
   cartSessions: number;
+  checkoutSessions: number;
   orders: number;
+  fulfilled: number;
   revenue: number;
+  aov: number;
   conversionRate: number;
   addToCartRate: number;
-  aov: number;
+  /** Share of this period's customers who had ordered before (or ordered more than once) */
+  returningRate: number;
+  /** gross - discounts - refunds = net; net + shipping = revenue */
+  gross: number;
+  discounts: number;
+  refunds: number;
+  net: number;
+  shipping: number;
+}
+
+export interface Summary extends PeriodTotals {
+  days: number;
+  /** First and last day (YYYY-MM-DD, Pakistan time) of this period and the one before it */
+  range: { from: string; to: string; prevFrom: string; prevTo: string };
+  prev: PeriodTotals;
   abandonedCarts: number;
   abandonedValue: number;
   byChannel: { key: string; count: number }[];
@@ -313,21 +337,119 @@ export interface Summary {
   byCity: { key: string; sessions: number; orders: number; revenue: number }[];
   byLanding: { key: string; count: number }[];
   byDevice: { key: string; count: number }[];
-  daily: { day: string; sessions: number; orders: number; revenue: number }[];
+  /** Revenue by the visit channel each order came from ("untracked" when it can't be linked to a visit) */
+  salesByChannel: { key: string; value: number }[];
+  topProducts: { key: string; value: number; prev: number }[];
+  daily: DayPoint[];
+  prevDaily: DayPoint[];
 }
 
 const top = (m: Map<string, number>, n = 8) =>
   [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([key, count]) => ({ key, count }));
 const bump = (m: Map<string, number>, k: string, by = 1) => m.set(k, (m.get(k) ?? 0) + by);
 
-export async function getSummary(days: number): Promise<Summary> {
-  const [events, allOrders, leads] = await Promise.all([loadEvents(days), store.list("orders"), getCartLeads(days)]);
-  const since = Date.now() - days * 86400_000;
-  const orders: Order[] = allOrders.filter((o) => Date.parse(o.createdAt) >= since && o.status !== "cancelled" && o.status !== "refunded");
+const DAY = 86400_000;
+/** Days are Pakistan calendar days (UTC+5, no daylight saving), wherever the server runs. */
+const PKT = 5 * 3600_000;
+const dayKey = (t: number) => new Date(t + PKT).toISOString().slice(0, 10);
+const startOfDay = (t: number) => Math.floor((t + PKT) / DAY) * DAY - PKT;
+const customerKey = (o: Order) => o.customer.phone.replace(/[^0-9]/g, "").slice(-10) || o.customer.email || o.id;
 
+function totals(events: AnalyticsEvent[], placed: Order[], firstOrderAt: Map<string, number>): PeriodTotals {
   const sessions = events.filter((e) => e.type === "session");
-  const visitors = new Set(sessions.map((e) => e.vid).filter(Boolean));
-  const cartSids = new Set(events.filter((e) => e.type === "cart" && e.items?.length).map((e) => e.sid));
+  const sids = (type: AnalyticsEvent["type"]) => new Set(events.filter((e) => e.type === type && (type !== "cart" || e.items?.length)).map((e) => e.sid)).size;
+  const refunded = placed.filter((o) => o.status === "refunded");
+  const counted = placed.filter((o) => o.status !== "refunded");
+  const sum = (list: Order[], f: (o: Order) => number) => list.reduce((n, o) => n + f(o), 0);
+
+  const gross = sum(placed, (o) => o.subtotal);
+  const discounts = sum(placed, (o) => o.discount);
+  const refunds = sum(refunded, (o) => o.subtotal - o.discount);
+  const shipping = sum(counted, (o) => o.shipping);
+  const revenue = sum(counted, (o) => o.total);
+
+  const perCustomer = new Map<string, { n: number; first: number }>();
+  for (const o of counted) {
+    const k = customerKey(o);
+    const t = Date.parse(o.createdAt);
+    const c = perCustomer.get(k);
+    perCustomer.set(k, { n: (c?.n ?? 0) + 1, first: Math.min(c?.first ?? t, t) });
+  }
+  const returning = [...perCustomer].filter(([k, c]) => c.n > 1 || (firstOrderAt.get(k) ?? c.first) < c.first).length;
+  const cartSessions = sids("cart");
+  return {
+    sessions: sessions.length,
+    visitors: new Set(sessions.map((e) => e.vid).filter(Boolean)).size,
+    pageviews: events.filter((e) => e.type === "pageview").length,
+    cartSessions,
+    checkoutSessions: sids("contact"),
+    orders: counted.length,
+    fulfilled: counted.filter((o) => o.status === "dispatched" || o.status === "delivered").length,
+    revenue,
+    aov: counted.length ? revenue / counted.length : 0,
+    conversionRate: sessions.length ? counted.length / sessions.length : 0,
+    addToCartRate: sessions.length ? cartSessions / sessions.length : 0,
+    returningRate: perCustomer.size ? returning / perCustomer.size : 0,
+    gross,
+    discounts,
+    refunds,
+    net: gross - discounts - refunds,
+    shipping,
+  };
+}
+
+function dailySeries(from: number, days: number, events: AnalyticsEvent[], counted: Order[]): DayPoint[] {
+  const map = new Map<string, DayPoint>();
+  for (let i = 0; i < days; i++) {
+    const day = dayKey(from + i * DAY);
+    map.set(day, { day, sessions: 0, orders: 0, revenue: 0 });
+  }
+  for (const e of events) {
+    const d = e.type === "session" ? map.get(dayKey(e.t)) : undefined;
+    if (d) d.sessions++;
+  }
+  for (const o of counted) {
+    const d = map.get(dayKey(Date.parse(o.createdAt)));
+    if (d) {
+      d.orders++;
+      d.revenue += o.total;
+    }
+  }
+  return [...map.values()];
+}
+
+function productSales(counted: Order[]): Map<string, { key: string; value: number }> {
+  const m = new Map<string, { key: string; value: number }>();
+  for (const o of counted) {
+    for (const i of o.items) {
+      const row = m.get(i.productId) ?? { key: i.model || i.title, value: 0 };
+      row.value += i.lineTotal;
+      m.set(i.productId, row);
+    }
+  }
+  return m;
+}
+
+export async function getSummary(days: number): Promise<Summary> {
+  const from = startOfDay(Date.now()) - (days - 1) * DAY;
+  const prevFrom = from - days * DAY;
+  const [allEvents, allOrders, leads] = await Promise.all([loadEvents(days * 2 + 1), store.list("orders"), getCartLeads(days)]);
+
+  const events = allEvents.filter((e) => e.t >= from);
+  const prevEvents = allEvents.filter((e) => e.t >= prevFrom && e.t < from);
+  const at = (o: Order) => Date.parse(o.createdAt);
+  const placedAll = allOrders.filter((o) => o.status !== "cancelled");
+  const placed = placedAll.filter((o) => at(o) >= from);
+  const prevPlaced = placedAll.filter((o) => at(o) >= prevFrom && at(o) < from);
+  const orders = placed.filter((o) => o.status !== "refunded");
+  const prevOrders = prevPlaced.filter((o) => o.status !== "refunded");
+  const firstOrderAt = new Map<string, number>();
+  for (const o of placedAll) {
+    if (o.status === "refunded") continue;
+    const k = customerKey(o);
+    firstOrderAt.set(k, Math.min(firstOrderAt.get(k) ?? Infinity, at(o)));
+  }
+
   const channel = new Map<string, number>();
   const source = new Map<string, number>();
   const campaign = new Map<string, number>();
@@ -339,7 +461,8 @@ export async function getSummary(days: number): Promise<Summary> {
     if (!city.has(key)) city.set(key, { sessions: 0, orders: 0, revenue: 0 });
     return city.get(key)!;
   };
-  for (const e of sessions) {
+  for (const e of events) {
+    if (e.type !== "session") continue;
     bump(channel, e.channel ?? "direct");
     if (e.source) bump(source, `${e.source}${e.medium ? ` / ${e.medium}` : ""}`);
     if (e.campaign) bump(campaign, e.campaign);
@@ -347,40 +470,23 @@ export async function getSummary(days: number): Promise<Summary> {
     bump(device, e.device ?? "desktop");
     cityRow(e.city ?? "").sessions++;
   }
+
+  const orderChannel = new Map(leads.filter((l) => l.orderNumber && l.channel).map((l) => [l.orderNumber!, l.channel!]));
+  const salesChannel = new Map<string, number>();
   for (const o of orders) {
     const r = cityRow(o.customer.city);
     r.orders++;
     r.revenue += o.total;
+    bump(salesChannel, orderChannel.get(o.number) ?? "untracked", o.total);
   }
 
-  const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
-  const daily = new Map<string, { sessions: number; orders: number; revenue: number }>();
-  for (let i = days - 1; i >= 0; i--) daily.set(dayKey(Date.now() - i * 86400_000), { sessions: 0, orders: 0, revenue: 0 });
-  for (const e of sessions) {
-    const d = daily.get(dayKey(e.t));
-    if (d) d.sessions++;
-  }
-  for (const o of orders) {
-    const d = daily.get(o.createdAt.slice(0, 10));
-    if (d) {
-      d.orders++;
-      d.revenue += o.total;
-    }
-  }
-
-  const revenue = orders.reduce((n, o) => n + o.total, 0);
+  const prevProducts = productSales(prevOrders);
   const abandoned = leads.filter((l) => l.status === "abandoned");
   return {
     days,
-    sessions: sessions.length,
-    visitors: visitors.size,
-    pageviews: events.filter((e) => e.type === "pageview").length,
-    cartSessions: cartSids.size,
-    orders: orders.length,
-    revenue,
-    conversionRate: sessions.length ? orders.length / sessions.length : 0,
-    addToCartRate: sessions.length ? cartSids.size / sessions.length : 0,
-    aov: orders.length ? revenue / orders.length : 0,
+    range: { from: dayKey(from), to: dayKey(Date.now()), prevFrom: dayKey(prevFrom), prevTo: dayKey(from - DAY) },
+    ...totals(events, placed, firstOrderAt),
+    prev: totals(prevEvents, prevPlaced, firstOrderAt),
     abandonedCarts: abandoned.length,
     abandonedValue: abandoned.reduce((n, l) => n + l.value, 0),
     byChannel: top(channel),
@@ -392,7 +498,13 @@ export async function getSummary(days: number): Promise<Summary> {
       .slice(0, 10),
     byLanding: top(landing),
     byDevice: top(device, 3),
-    daily: [...daily.entries()].map(([day, v]) => ({ day, ...v })),
+    salesByChannel: [...salesChannel].map(([key, value]) => ({ key, value })),
+    topProducts: [...productSales(orders)]
+      .sort((a, b) => b[1].value - a[1].value)
+      .slice(0, 5)
+      .map(([id, row]) => ({ ...row, prev: prevProducts.get(id)?.value ?? 0 })),
+    daily: dailySeries(from, days, events, orders),
+    prevDaily: dailySeries(prevFrom, days, prevEvents, prevOrders),
   };
 }
 
