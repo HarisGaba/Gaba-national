@@ -128,7 +128,7 @@ export function OrdersTable({ orders, initialStatus, initialQuery }: { orders: O
                       <Link href={`/admin/orders/${o.id}`} className="font-semibold text-ink hover:text-brand">
                         {o.number}
                       </Link>
-                      <p className="text-xs text-muted">{o.items.reduce((n, i) => n + i.quantity, 0)} items</p>
+                      <p className="text-xs text-muted">{((n) => `${n} item${n === 1 ? "" : "s"}`)(o.items.reduce((n, i) => n + i.quantity, 0))}</p>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-ink-soft">{new Date(o.createdAt).toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" })}</td>
                     <td className="px-4 py-3">

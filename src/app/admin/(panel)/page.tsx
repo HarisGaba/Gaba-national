@@ -2,10 +2,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { store } from "@/lib/store";
 import { firstAllowedPath, getSessionUser } from "@/lib/admin-session";
+import { getSummary } from "@/lib/analytics";
 import { can } from "@/lib/permissions";
 import { ORDER_STATUS_LABEL, STATUS_TONE } from "@/lib/order-labels";
 import { Icon } from "@/components/ui/Icon";
+import { KpiRow, SalesBreakdown, SalesOverTime } from "@/components/admin/reports";
 import { SaleReadiness } from "@/components/admin/SaleReadiness";
+import { PageHeader } from "@/components/admin/ui";
 import { cn, formatPrice } from "@/lib/utils";
 
 export const metadata = { title: "Dashboard" };
@@ -26,13 +29,14 @@ export default async function Dashboard() {
     store.list("sections"),
   ]);
 
+  const report = can(user, "analytics") ? await getSummary(30) : null;
   const since = Date.now() - 30 * 24 * 3600_000;
   const recentOrders = orders.filter((o) => Date.parse(o.createdAt) >= since && o.status !== "cancelled" && o.status !== "refunded");
   const stats = [
-    can(user, "orders") && { label: "Orders (30 days)", value: recentOrders.length, sub: `${formatPrice(recentOrders.reduce((n, o) => n + o.total, 0))} sales`, href: "/admin/orders", icon: "cart" },
+    can(user, "orders") && !report && { label: "Orders (30 days)", value: recentOrders.length, sub: `${formatPrice(recentOrders.reduce((n, o) => n + o.total, 0))} sales`, href: "/admin/orders", icon: "cart" },
     can(user, "orders") && { label: "Need action", value: orders.filter((o) => o.status === "pending" || o.status === "confirmed").length, sub: "pending / confirmed", href: "/admin/orders?status=pending", icon: "alert" },
     can(user, "products") && { label: "Products", value: products.length, sub: `${products.filter((p) => !p.available).length} sold out`, href: "/admin/products", icon: "box" },
-    can(user, "page_builder") && { label: "Homepage sections", value: sections.filter((s) => s.enabled).length, sub: `of ${sections.length} enabled`, href: "/admin/builder", icon: "grid" },
+    can(user, "page_builder") && { label: "Home sections", value: sections.filter((s) => s.enabled).length, sub: `of ${sections.length} enabled`, href: "/admin/builder", icon: "grid" },
     can(user, "categories") && { label: "Categories", value: categories.length, sub: `${categories.filter((c) => c.group === "main").length} in main nav`, href: "/admin/categories", icon: "layers" },
     can(user, "hero_promo") && { label: "Hero slides", value: hero.length, sub: `${hero.filter((h) => h.status === "active").length} active`, href: "/admin/hero", icon: "image" },
     can(user, "blogs_faqs") && { label: "Blog posts", value: posts.length, sub: `${faqs.length} FAQs`, href: "/admin/posts", icon: "book" },
@@ -42,43 +46,52 @@ export default async function Dashboard() {
   const lowStock = products.filter((p) => typeof p.stock === "number" && p.stock > 0 && p.stock <= 3);
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Welcome, {user.name || user.username}</h1>
-          <p className="mt-1 text-sm text-muted">Everything you change here is live on the storefront as soon as you save.</p>
-        </div>
-        <div className="flex gap-2">
-          {can(user, "products") && (
-            <Link href="/admin/products/new" className="btn-brand">
-              <Icon name="plus" size={16} /> Add product
-            </Link>
-          )}
-          {can(user, "page_builder") && (
-            <Link href="/admin/builder" className="btn-outline">
-              <Icon name="grid" size={16} /> Page builder
-            </Link>
-          )}
-        </div>
-      </div>
+    <div className="space-y-3">
+      <PageHeader
+        title={`Welcome, ${user.name || user.username}`}
+        description={report ? "The last 30 days, compared with the 30 days before." : "Changes are live on the storefront as soon as you save."}
+        actions={
+          <>
+            {can(user, "page_builder") && (
+              <Link href="/admin/builder" className="btn-outline !py-2">
+                <Icon name="grid" size={16} /> Page builder
+              </Link>
+            )}
+            {can(user, "products") && (
+              <Link href="/admin/products/new" className="btn-brand !py-2">
+                <Icon name="plus" size={16} /> Add product
+              </Link>
+            )}
+          </>
+        }
+      />
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((s) => (
-          <li key={s.label}>
-            <Link href={s.href} className="card flex items-center gap-4 p-5 transition hover:border-ink">
-              <span className="grid h-11 w-11 place-items-center rounded-lg bg-brand/10 text-brand">
-                <Icon name={s.icon} size={21} />
-              </span>
-              <span>
-                <span className="block text-2xl font-bold leading-none">{s.value}</span>
-                <span className="mt-1 block text-sm text-muted">
-                  {s.label} · {s.sub}
+      {report && (
+        <>
+          <KpiRow data={report} />
+          <div className="grid gap-3 xl:grid-cols-3">
+            <SalesOverTime data={report} className="xl:col-span-2" />
+            <SalesBreakdown data={report} />
+          </div>
+        </>
+      )}
+
+      {stats.length > 0 && (
+        <ul className="card grid grid-cols-2 overflow-hidden md:grid-cols-3 xl:flex">
+          {stats.map((s) => (
+            <li key={s.label} className="min-w-0 flex-1 shadow-[1px_1px_0_var(--color-line)]">
+              <Link href={s.href} className="flex h-full items-start gap-2.5 px-4 py-3 hover:bg-surface">
+                <Icon name={s.icon} size={17} className="mt-0.5 shrink-0 text-brand" />
+                <span className="min-w-0">
+                  <span className="block truncate text-[13px] text-ink-soft">{s.label}</span>
+                  <span className="block text-base font-bold leading-6">{s.value.toLocaleString("en-PK")}</span>
+                  <span className="block truncate text-xs text-muted">{s.sub}</span>
                 </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {(can(user, "products") || can(user, "site_settings")) && <SaleReadiness />}
 
@@ -94,11 +107,11 @@ export default async function Dashboard() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+      <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
         {can(user, "orders") && (
           <section className="card">
-            <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <h2 className="font-bold">Latest orders</h2>
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+              <h2 className="text-[13px] font-semibold">Latest orders</h2>
               <Link href="/admin/orders" className="text-sm font-semibold text-brand">
                 All orders
               </Link>
@@ -109,7 +122,7 @@ export default async function Dashboard() {
               <ul className="divide-y divide-line">
                 {latest.map((o) => (
                   <li key={o.id}>
-                    <Link href={`/admin/orders/${o.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-surface">
+                    <Link href={`/admin/orders/${o.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface">
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold">{o.number}</span>
                         <span className="text-xs text-muted">
@@ -126,9 +139,9 @@ export default async function Dashboard() {
           </section>
         )}
 
-        <section className="card p-5">
-          <h2 className="font-bold">Newsletter</h2>
-          <p className="mt-1 text-3xl font-bold">{subscribers.length}</p>
+        <section className="card p-4">
+          <h2 className="text-[13px] font-semibold">Newsletter</h2>
+          <p className="mt-1 text-xl font-bold">{subscribers.length}</p>
           <p className="text-sm text-muted">subscribers</p>
           <ul className="mt-4 space-y-1.5 text-sm">
             {subscribers

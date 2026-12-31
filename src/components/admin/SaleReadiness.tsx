@@ -91,18 +91,18 @@ export async function SaleReadiness() {
 
   return (
     <section className="card">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4">
-        <h2 className="flex items-center gap-2 font-bold">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <h2 className="flex items-center gap-2 text-[13px] font-semibold">
           <Icon name="bolt" size={18} className="text-brand" /> Sale readiness
         </h2>
         <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", ready === checks.length && !watch.length ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800")}>
           {ready}/{checks.length} checks OK · {watch.length} stock alert{watch.length === 1 ? "" : "s"}
         </span>
       </div>
-      <div className="grid gap-6 p-5 lg:grid-cols-2">
+      <div className="grid gap-6 p-4 lg:grid-cols-2">
         <ul className="space-y-2.5">
           {checks.map((c) => (
-            <li key={c.label} className="flex items-start gap-2.5 text-sm">
+            <li key={c.label} className="flex items-start gap-2.5 text-[13px]">
               <span className={cn("mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full", c.ok ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800")} aria-label={c.ok ? "OK" : "Needs attention"}>
                 <Icon name={c.ok ? "check" : "alert"} size={13} strokeWidth={2.4} />
               </span>
